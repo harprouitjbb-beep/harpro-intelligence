@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dashboard pemeliharaan proteksi UIT Jawa Bagian Barat">
+<meta name="referrer" content="no-referrer">
+<title>HARPRO Intelligence | UIT JBB</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="shell">
+<aside id="sidebar" class="sidebar">
+  <div class="brand"><div class="brandmark">H<span>⚡</span></div><div><strong>HARPRO</strong><small>INTELLIGENCE · UIT JBB</small></div></div>
+  <div class="nav-caption">MONITORING</div>
+  <nav id="nav"></nav>
+  <div class="side-foot"><span class="pulse"></span><div>PLN UIT Jawa Bagian Barat<small>Proteksi &amp; keandalan sistem</small></div></div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <button id="menu" class="icon-btn mobile" aria-label="Buka navigasi">☰</button>
+    <div class="breadcrumb"><span>UIT JBB</span><span class="sep">/</span><span id="crumb">Ringkasan</span></div>
+    <div class="top-actions"><button id="theme" class="icon-btn" title="Ubah tema" aria-label="Ubah tema">◐</button><button id="connect" class="button secondary">Sumber data</button><button id="refresh" class="button primary">↻ Segarkan</button></div>
+  </header>
+  <div class="workspace">
+    <div class="intro"><div><div class="eyebrow">PEMELIHARAAN PROTEKSI</div><h1 id="page-title">Ringkasan Monitoring</h1><p id="page-desc">Pantau kesiapan program proteksi di seluruh wilayah UIT JBB.</p></div><div class="source-state"><span id="mode-dot" class="dot demo"></span><div><strong id="mode-label">DATA DEMO</strong><small id="sync-label">Data simulasi, bukan kondisi aktual</small></div></div></div>
+    <div id="notice" class="notice" role="status"></div>
+    <section id="filters" class="filters"></section>
+    <section id="stats" class="stats"></section>
+    <section id="content"></section>
+    <footer>HARPRO Intelligence · UIT JBB <span>•</span> Data yang tampil mengikuti sumber dan filter yang dipilih.</footer>
+  </div>
+</main>
+</div>
+<dialog id="source-dialog">
+<form id="source-form">
+  <div class="dialog-head"><div><div class="eyebrow">KONFIGURASI</div><h2>Sumber data Google Sheets</h2></div><button type="button" id="close-dialog" class="icon-btn" aria-label="Tutup">×</button></div>
+  <p class="muted">Hubungkan spreadsheet menggunakan akun Google yang berhak membaca data. ID dan token tidak disimpan di repositori.</p>
+  <label>OAuth Client ID (Google Cloud)<input id="oauth-id" placeholder="…apps.googleusercontent.com" autocomplete="off"></label>
+  <label>Monitoring Harpro UITJBB – URL/ID spreadsheet<input id="monitor-id" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off"></label>
+  <label>Lead Measure Harpro – URL/ID spreadsheet (opsional)<input id="lead-id" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off"></label>
+  <div class="dialog-actions"><button type="submit" class="button primary">Masuk dengan Google &amp; muat data</button><button id="reset-demo" type="button" class="button secondary">Kembali ke demo</button></div>
+  <hr><h3>Alternatif tanpa OAuth</h3><p class="muted">Buka salah satu modul, ekspor tab tersebut sebagai CSV dari Google Sheets, lalu impor di sini. Data hanya berada di memori browser.</p>
+  <label>Pilih modul<select id="import-module"></select></label>
+  <label>CSV dari tab yang dipilih<input type="file" id="import-file" accept=".csv,text/csv"></label>
+  <button type="button" id="import-btn" class="button secondary">Impor CSV</button>
+  <div id="dialog-status" role="status"></div>
+</form>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="assets/config.js"></script><script src="assets/app.js"></script>
+</body></html>
