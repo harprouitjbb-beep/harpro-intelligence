@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Dashboard pemeliharaan proteksi UIT Jawa Bagian Barat">
+<meta name="referrer" content="no-referrer">
+<title>HARPRO Intelligence | UIT JBB</title>
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--ink:#142e40;--muted:#61788a;--line:#dbe5ec;--nav:#102e43;--nav2:#173d55;--accent:#0079a6;--accent2:#29b2b2;--light:#e9f5f8;--good:#1c9b74;--warn:#d78a25;--shadow:0 3px 16px #1c43540b;font-family:Inter, ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-size:14px}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.55;cursor:not-allowed}a{color:var(--accent)}.shell{min-height:100vh;display:grid;grid-template-columns:264px minmax(0,1fr)}.sidebar{position:sticky;top:0;height:100vh;overflow:auto;background:linear-gradient(165deg,var(--nav),#0e2638);color:#e4eff5;padding:22px 14px;display:flex;flex-direction:column;scrollbar-width:thin}.brand{display:flex;align-items:center;gap:11px;margin:2px 6px 30px}.brandmark{width:44px;height:44px;display:grid;place-items:center;background:#f8d54b;color:#11354a;font-weight:900;font-size:29px;border-radius:11px;position:relative}.brandmark span{font-size:15px;position:absolute;right:2px;bottom:2px}.brand strong{letter-spacing:1.2px;font-size:20px;display:block;line-height:1}.brand small{font-size:9px;letter-spacing:1.6px;color:#a6c1d0}.nav-caption,.nav-group{font-size:10px;font-weight:700;letter-spacing:1.2px;color:#86a6b8;margin:0 11px 8px}.nav-group{margin-top:19px}.nav-btn{display:flex;gap:9px;align-items:center;width:100%;border:0;background:transparent;color:#cbdfe9;padding:9px 11px;border-radius:7px;text-align:left;font-size:12.5px;line-height:1.35}.nav-btn:hover{background:#ffffff10}.nav-btn.active{background:#177aa0;color:white;font-weight:600}.nav-icon{width:17px;flex:none;text-align:center;color:#9fdfec}.nav-btn.active .nav-icon{color:white}.side-foot{display:flex;gap:10px;align-items:center;margin-top:26px;padding:15px 8px 4px;border-top:1px solid #ffffff23;font-size:10px;line-height:1.5;color:#c4d8e5}.side-foot small{display:block;color:#82a4b7}.pulse{width:8px;height:8px;border-radius:50%;background:#64d8a6;box-shadow:0 0 0 4px #64d8a61f;flex:none}.main{min-width:0}.topbar{height:65px;background:var(--card);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 26px;position:sticky;top:0;z-index:5}.breadcrumb{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--muted)}.breadcrumb #crumb{color:var(--ink);font-weight:700}.sep{color:#9db0bd}.top-actions{display:flex;gap:8px;align-items:center}.button{border-radius:7px;border:1px solid transparent;padding:9px 13px;font-weight:650;font-size:12px;white-space:nowrap;line-height:1.3}.button.primary{background:#007da7;color:white}.button.primary:hover{background:#00688d}.button.secondary{background:var(--card);border-color:var(--line);color:var(--ink)}.button.secondary:hover,.icon-btn:hover{background:var(--light)}.icon-btn{background:transparent;border:1px solid var(--line);border-radius:7px;width:35px;height:35px;color:var(--ink);font-size:18px}.mobile{display:none}.workspace{max-width:1600px;margin:auto;padding:26px 26px 16px}.intro{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}.eyebrow{color:var(--accent);font-size:10px;font-weight:800;letter-spacing:1.8px;margin-bottom:7px}.intro h1{margin:0;font-size:29px;letter-spacing:-.8px;line-height:1.2}.intro p{margin:7px 0 0;color:var(--muted);font-size:13px}.source-state{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);padding:11px 14px;border-radius:9px;flex:none}.source-state strong{font-size:11px;letter-spacing:.6px}.source-state small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.dot{width:9px;height:9px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px #1c9b7418}.dot.demo{background:var(--warn);box-shadow:0 0 0 4px #d78a2520}.notice{margin:0 0 14px;background:var(--light);border:1px solid #82c1d340;color:var(--accent);padding:10px 12px;border-radius:8px;font-size:12px}.notice:empty{display:none}.filters{background:var(--card);display:flex;flex-wrap:wrap;gap:10px;align-items:end;border:1px solid var(--line);border-radius:10px;padding:13px;margin-bottom:15px;box-shadow:var(--shadow)}.filter{flex:1;min-width:110px;max-width:220px;display:flex;flex-direction:column;gap:5px}.filter.search{max-width:none;flex:1.4;min-width:170px}.filter label,.filter-label{font-size:11px;font-weight:650;color:var(--muted)}select,input:not([type=file]){width:100%;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:9px 10px;min-height:36px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:17px}.stat{background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:10px;padding:16px;position:relative;overflow:hidden;min-height:108px}.stat::before{content:"";position:absolute;width:4px;left:0;top:0;bottom:0;background:var(--accent2)}.stat:nth-child(2)::before{background:#388bd2}.stat:nth-child(3)::before{background:#c99a29}.stat:nth-child(4)::before{background:#59a584}.stat-label{color:var(--muted);font-size:12px;font-weight:650}.stat-value{overflow-wrap:anywhere;font-size:clamp(18px,2.1vw,30px);line-height:1.1;font-weight:800;letter-spacing:-1px;margin:9px 0 4px}.stat-note{font-size:10.5px;color:var(--muted)}.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:17px;box-shadow:var(--shadow);min-width:0;margin-bottom:15px}.panel h2{font-size:15px;margin:0;font-weight:750}.panel p{color:var(--muted);font-size:12px;margin:5px 0 0}.section-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px;gap:10px}.section-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:15px}.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.module-card{border:1px solid var(--line);background:var(--card);border-radius:8px;min-height:86px;padding:12px;display:flex;flex-direction:column;text-align:left;gap:7px;color:var(--ink)}.module-card:hover{border-color:var(--accent);background:var(--light)}.module-top{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:10px;color:var(--muted)}.module-title{font-size:13px;font-weight:750}.module-foot{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:auto}.count{font-size:20px;font-weight:750;color:var(--ink)}.pill{display:inline-block;border-radius:4px;padding:3px 6px;background:var(--light);color:var(--accent);font-size:10px;font-weight:650}.pill.empty{color:var(--muted);background:var(--bg)}.bars{display:flex;flex-direction:column;gap:12px;margin-top:12px}.bar-row{display:grid;grid-template-columns:minmax(90px,42%) 1fr 37px;gap:8px;align-items:center;font-size:11px}.bar-label{color:var(--ink);overflow-wrap:anywhere}.track{height:9px;border-radius:6px;background:var(--bg);overflow:hidden}.fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#1384b1,#31b6b7)}.bar-value{text-align:right;font-weight:700}.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:7px;max-height:470px}.data-table{border-collapse:separate;border-spacing:0;width:100%;font-size:11.5px;text-align:left}.data-table th{background:var(--light);color:var(--ink);font-weight:700;padding:11px 12px;white-space:nowrap;position:sticky;top:0;z-index:1}.data-table td{padding:9px 12px;border-top:1px solid var(--line);max-width:320px;min-width:65px;overflow-wrap:anywhere;vertical-align:top}.data-table tbody tr:hover td{background:var(--light)}.table-tools{display:flex;gap:6px;flex-wrap:wrap}.pagination{display:flex;justify-content:space-between;gap:9px;align-items:center;margin-top:11px;font-size:11px;color:var(--muted)}.pagination .button{padding:6px 10px}.empty-state{padding:26px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed var(--line);border-radius:8px}.metric-select{max-width:230px}.muted{color:var(--muted);font-size:12px}.lead-progress{min-width:110px;display:flex;align-items:center;gap:5px}.lead-progress .track{flex:1}.lead-progress .fill{background:var(--good)}footer{font-size:10.5px;text-align:center;color:var(--muted);padding:12px}footer span{margin:0 5px}dialog{border:1px solid var(--line);border-radius:12px;max-width:570px;width:calc(100% - 26px);background:var(--card);color:var(--ink);box-shadow:0 16px 70px #0005;padding:22px;max-height:90vh;overflow:auto}dialog::backdrop{background:#06283c99}dialog h2{margin:0;font-size:20px}dialog h3{font-size:14px;margin-bottom:1px}.dialog-head{display:flex;justify-content:space-between;align-items:start;gap:10px}dialog label{display:block;font-size:12px;font-weight:650;margin-top:12px}dialog input,dialog select{display:block;margin-top:6px}.dialog-actions{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}dialog hr{border:0;border-top:1px solid var(--line)}#dialog-status{font-size:12px;margin-top:10px;color:var(--accent)}#toast{position:fixed;right:18px;bottom:18px;max-width:340px;padding:12px 15px;background:#103b50;color:white;border-radius:8px;box-shadow:0 5px 30px #0002;z-index:20;display:none;font-size:12px}.dark{--bg:#122536;--card:#1a3042;--ink:#e6f2f7;--muted:#a3b7c6;--line:#365264;--light:#21485b;--accent:#6dd2ec;--shadow:none;color-scheme:dark}
+@media(max-width:1120px){.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-layout{grid-template-columns:1fr}.shell{grid-template-columns:235px minmax(0,1fr)}}@media(max-width:780px){.shell{display:block}.sidebar{position:fixed;top:0;left:0;width:250px;z-index:20;transform:translateX(-100%);transition:transform .2s}.sidebar.open{transform:translateX(0);box-shadow:0 0 0 100vmax #091c2b77}.mobile{display:inline-block}.topbar{padding:0 12px;height:55px}.breadcrumb{flex:1;min-width:0}.breadcrumb span:first-child,.breadcrumb .sep{display:none}.top-actions{gap:5px}.topbar .button{padding:7px 9px;font-size:11px}.workspace{padding:17px 11px}.intro{align-items:start;flex-direction:column;gap:9px}.intro h1{font-size:23px}.source-state{align-self:stretch;padding:8px 10px}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{padding:12px;min-height:90px}.stat-value{font-size:22px}.filter{max-width:none;min-width:calc(50% - 10px)}.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:12px}.section-head{flex-wrap:wrap}.table-tools .button{font-size:11px}}
+
+</style>
+</head>
+<body>
+<div class="shell">
+<aside id="sidebar" class="sidebar">
+  <div class="brand"><div class="brandmark">H<span>⚡</span></div><div><strong>HARPRO</strong><small>INTELLIGENCE · UIT JBB</small></div></div>
+  <div class="nav-caption">MONITORING</div>
+  <nav id="nav"></nav>
+  <div class="side-foot"><span class="pulse"></span><div>PLN UIT Jawa Bagian Barat<small>Proteksi &amp; keandalan sistem</small></div></div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <button id="menu" class="icon-btn mobile" aria-label="Buka navigasi">☰</button>
+    <div class="breadcrumb"><span>UIT JBB</span><span class="sep">/</span><span id="crumb">Ringkasan</span></div>
+    <div class="top-actions"><button id="theme" class="icon-btn" title="Ubah tema" aria-label="Ubah tema">◐</button><button id="connect" class="button secondary">Sumber data</button><button id="refresh" class="button primary">↻ Segarkan</button></div>
+  </header>
+  <div class="workspace">
+    <div class="intro"><div><div class="eyebrow">PEMELIHARAAN PROTEKSI</div><h1 id="page-title">Ringkasan Monitoring</h1><p id="page-desc">Pantau kesiapan program proteksi di seluruh wilayah UIT JBB.</p></div><div class="source-state"><span id="mode-dot" class="dot demo"></span><div><strong id="mode-label">DATA DEMO</strong><small id="sync-label">Data simulasi, bukan kondisi aktual</small></div></div></div>
+    <div id="notice" class="notice" role="status"></div>
+    <section id="filters" class="filters"></section>
+    <section id="stats" class="stats"></section>
+    <section id="content"></section>
+    <footer>HARPRO Intelligence · UIT JBB <span>•</span> Data yang tampil mengikuti sumber dan filter yang dipilih.</footer>
+  </div>
+</main>
+</div>
+<dialog id="source-dialog">
+<form id="source-form">
+  <div class="dialog-head"><div><div class="eyebrow">KONFIGURASI</div><h2>Sumber data Google Sheets</h2></div><button type="button" id="close-dialog" class="icon-btn" aria-label="Tutup">×</button></div>
+  <p class="muted">Hubungkan spreadsheet menggunakan akun Google yang berhak membaca data. ID dan token tidak disimpan di repositori.</p>
+  <label>OAuth Client ID (Google Cloud)<input id="oauth-id" placeholder="…apps.googleusercontent.com" autocomplete="off"></label>
+  <label>Monitoring Harpro UITJBB – URL/ID spreadsheet<input id="monitor-id" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off"></label>
+  <label>Lead Measure Harpro – URL/ID spreadsheet (opsional)<input id="lead-id" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off"></label>
+  <div class="dialog-actions"><button type="submit" class="button primary">Masuk dengan Google &amp; muat data</button><button id="reset-demo" type="button" class="button secondary">Kembali ke demo</button></div>
+  <hr><h3>Alternatif tanpa OAuth</h3><p class="muted">Buka salah satu modul, ekspor tab tersebut sebagai CSV dari Google Sheets, lalu impor di sini. Data hanya berada di memori browser.</p>
+  <label>Pilih modul<select id="import-module"></select></label>
+  <label>CSV dari tab yang dipilih<input type="file" id="import-file" accept=".csv,text/csv"></label>
+  <button type="button" id="import-btn" class="button secondary">Impor CSV</button>
+  <div id="dialog-status" role="status"></div>
+</form>
+</dialog>
+<div id="toast" role="status"></div>
+<script>
+const MODULES = [
+  {
+    "id": "m1",
+    "title": "Kesiapan Buspro",
+    "group": "Gardu Induk",
+    "sheet": "I. Kesiapan Buspro",
+    "headerRow": 1,
+    "rows": 182,
+    "cols": 16,
+    "headers": [
+      "NO",
+      "GI",
+      "UPT",
+      "ULTG",
+      "KONFIGURASI BUSBAR",
+      "KETERSEDIAAN KOPEL",
+      "MERK / TYPE (MAIN A | MAIN B)",
+      "JENIS BUSPRO (Hi-Z/Numerik/GOOSE)",
+      "CENTRALIZED / DISTRIBUTE",
+      "AKTIF / NONAKTIF",
+      "VOLTAGE CHECK",
+      "SETTING OCR KOPEL (BUSPRO BLOCK)",
+      "SETTING GI REMOTE (BUSPRO BLOCK)",
+      "TINDAK LANJUT (Rencana)",
+      "TINDAK LANJUT (Progress)",
+      "KETERANGAN"
+    ],
+    "location": [
+      2,
+      3,
+      1,
+      null
+    ],
+    "metrics": [
+      {
+        "col": 9,
+        "label": "AKTIF / NONAKTIF",
+        "kind": "category"
+      },
+      {
+        "col": 14,
+        "label": "TINDAK LANJUT (Progress)",
+        "kind": "category"
+      }
+    ]
+  },
+  {
+    "id": "m2",
+    "title": "7SL87 & I-Jump",
+    "group": "Relai Proteksi",
+    "sheet": "II. SEBARAN 7SL87",
+    "headerRow": 1,
+    "rows": 139,
+    "cols": 28,
+    "headers": [
+      "NO",
+      "UPT",
+      "ULTG",
+      "GI / GITET",
+      "NAMA BAY",
+      "STATUS OPERASI",
+      "TAHUN OPERASI",
+      "SERIAL NUMBER",
+      "MERK",
+      "TIPE",
+      "BUATAN",
+      "TEG (kV)",
+      "PHASA",
+      "KLASIFIKASI",
+      "FUNGSI",
+      "JENIS RELAY",
+      "FIRMWARE OPERASI SEKARANG BERAPA?",
+      "CFG",
+      "RENCANA UPGRADE FIRMWARE",
+      "RCN UPGD MINGGU KE",
+      "REALISASI UPGRADE FIRMWARE",
+      "BA Upgrade Firmware",
+      "STATUS UPGRADE",
+      "AKTIVASI I JUMP",
+      "RENCANA IJUMP",
+      "RCN IJUMP MINGGU KE",
+      "REALISASI IJUMP",
+      "BA AKTIVASI IJUMP"
+    ],
+    "location": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "metrics": [
+      {
+        "col": 22,
+        "label": "STATUS UPGRADE",
+        "kind": "category"
+      },
+      {
+        "col": 23,
+        "label": "AKTIVASI I JUMP",
+        "kind": "category"
+      }
+    ]
+  },
+  {
+    "id": "m3",
+    "title": "NR PCS-978 / DIR REF",
+    "group": "Relai Proteksi",
+    "sheet": "III. NR PCS 978S dan PCS 978",
+    "headerRow": 1,
+    "rows": 38,
+    "cols": 22,
+    "headers": [
+      "NO",
+      "UPT",
+      "ULTG",
+      "GARDU INDUK",
+      "BAY",
+      "MERK",
+      "TIPE",
+      "NO. SERI",
+      "FUNGSI",
+      "JENIS",
+      "TAHUN",
+      "HVS.64REF.En_Dir_Blk",
+      "LVS.64REF.En_Dir_Blk",
+      "Relay Operated Angle (ROA)",
+      "FIRMAWARE SAAT INI",
+      "STATUS DIR REF",
+      "UPGRADE FIRMWARE",
+      "RENCANA",
+      "MINGGU KE",
+      "REALISASI",
+      "EVIDENCE BA",
+      "KETERANGAN"
+    ],
+    "location": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "metrics": [
+      {
+        "col": 15,
+        "label": "STATUS DIR REF",
+        "kind": "category"
+      },
+      {
+        "col": 16,
+        "label": "UPGRADE FIRMWARE",
+        "kind": "category"
+      }
+    ]
+  },
+  {
+    "id": "m4",
+    "title": "NVDR",
+    "group": "Relai Proteksi",
+    "sheet": "IV. NVDR",
+    "headerRow": 1,
+    "rows": 34,
+    "cols": 10,
+    "headers": [
+      "NO",
+      "NAMA UPT",
+      "NAMA ULTG",
+      "NAMA GITET",
+      "NAMA BAY",
+      "NVDR",
+      "PROTEKSI TERSIER PENGGANTI",
+      "RENCANA",
+      "REALISASI",
+      "STATUS"
+    ],
+    "location": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "metrics": [
+      {
+        "col": 9,
+        "label": "STATUS",
+        "kind": "category"
+      },
+      {
+        "col": 5,
+        "label": "NVDR",
+        "kind": "category"
+      }
+    ]
+  },
+  {
+    "id": "m5",
+    "title": "Non-Cascade",
+    "group": "Gardu Induk",
+    "sheet": "V. Kesiapan Non Cascade",
+    "headerRow": 1,
+    "rows": 384,
+    "cols": 21,
+    "headers": [
+      "No.",
+      "UPT",
+      "ULTG",
+      "GI",
+      "BAY",
+      "UID",
+      "JUMLAH PENYULANG",
+      "KESESUAIAN WIRING",
+      "KESESUAIAN / STANDART LOGIC",
+      "Standarisasi Non Cascade Kesepakatan Tahun 2025",
+      "KOMISIONING",
+      "NON CASCADE READY",
+      "TANGGAL REALISASI",
+      "Link BA Aktivasi",
+      "BA Pengujian Terakhir",
+      "KESEPAKATAN",
+      "durasi (detik) saat arus gangguan MOC 1 dan yang trip adalah Penyulang",
+      "durasi (detik) saat arus gangguan MOC 1 dan yang trip adalah Incoming",
+      "durasi (detik) saat arus gangguan MOC 2 dan yang trip adalah Penyulang",
+      "durasi (detik) saat arus gangguan MOC 2 dan yang trip adalah Incoming",
+      "KETERANGAN"
+    ],
+    "location": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "metrics": [
+      {
+        "col": 11,
+        "label": "NON CASCADE READY",
+        "kind": "category"
+      },
+      {
+        "col": 7,
+        "label": "KESESUAIAN WIRING",
+        "kind": "category"
+      },
+      {
+        "col": 8,
+        "label": "KESESUAIAN / STANDART LOGIC",
+        "kind": "category"
+      }
+    ]
+  },
+  {
+    "id": "m6",
+    "title": "Pemisahan DC Incoming",
+    "group": "Sistem DC & EWS",
+    "sheet": "VI. Pemisahan DC Incoming",
+    "headerRow": 1,
+    "rows": 1001,
+    "cols": 8,
+    "headers": [
+      "UPT",
+      "ULTG",
+      "GI",
+      "Bay",
+      "Apakah Penyulang-Penyulangnya sudah memiliki Sistem DC sendiri?",
+      "Jika belum, apakah Penyulang-Penyulangnya sudah memiliki 1 MCB tersendiri? (Kosongkan jika semua penyulang distribusi sudah memiliki Recti dan Batere sendiri)",
+      "KETERANGAN",
+      "TARGET"
+    ],
+    "location": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "metrics": [
+      {
+        "col": 4,
+        "label": "Apakah Penyulang-Penyulangnya sudah memiliki Sistem DC sendiri?",
+        "kind": "category"
+      },
+      {
+        "col": 5,
+        "label": "Jika belum, apakah Penyulang-Penyulangnya sudah memiliki 1 MCB tersendiri? (Kosongkan jika semua penyulang distribusi sudah memiliki Recti dan Batere sendiri)",
+        "kind": "category"
+      }
+    ]
+  },
+  {
+    "id": "m7",
+    "title": "EWARS",
+    "group": "Sistem DC & EWS",
+    "sheet": "VII. EWARS",
+    "headerRow": 1,
+    "rows": 384,
+    "cols": 12,
+    "headers": [
+      "NO",
+      "UPT",
+      "ULTG",
+      "GI",
+      "BAY",
+      "TANGGAL RENCANA",
+      "MINGGU KE",
+      "STATUS",
+      "TANGGAL REALISASI",
+      "KONDISI",
+      "BERITA ACARA",
+      "TARGET TAHUN"
+    ],
+    "location": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "metrics": [
+      {
+        "col": 7,
+        "label": "STATUS",
+        "kind": "category"
+      },
+      {
+        "col": 9,
+        "label": "KONDISI",
+        "kind": "category"
+      }
+    ]
+  },
+  {
+    "id": "m8",
+    "title": "MiCOM P74X",
+    "group": "Relai Proteksi",
+    "sheet": "VIII. KESIAPAN P74X",
+    "headerRow": 1,
+    "rows": 54,
+    "cols": 11,
+    "headers": [
+      "NO",
+      "UPT",
+      "ULTG",
+      "GI",
+      "KONFIGURASI",
+      "MERK / TYPE",
+      "RENCANA",
+      "RENCANA MINGGU",
+      "REALISASI",
+      "BERITA ACARA",
+      "STATUS"
+    ],
+    "location": [
+      1,
+      2,
+      3,
+      null
+    ],
+    "metrics": [
+      {
+        "col": 10,
+        "label": "STATUS",
+        "kind": "category"
+      }
+    ]
+  },
+  {
+    "id": "m9",
+    "title": "ISEF V2",
+    "group": "Relai Proteksi",
+    "sheet": "IX. ISEF V2",
+    "headerRow": 1,
+    "rows": 359,
+    "cols": 16,
+    "headers": [
+      "NO",
+      "UPT",
+      "ULTG",
+      "GI",
+      "BAY",
+      "TEG (kV)",
+      "JENIS BAY",
+      "MERK",
+      "TIPE",
+      "FUNSGI",
+      "KLASIFIKASI",
+      "RENCANA",
+      "RENCANA MINGGU",
+      "REALISASI",
+      "STATUS",
+      "BERITA ACARA"
+    ],
+    "location": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "metrics": [
+      {
+        "col": 14,
+        "label": "STATUS",
+        "kind": "category"
+      }
+    ]
+  },
+  {
+    "id": "m10",
+    "title": "Migrasi AR Eksternal",
+    "group": "Relai Proteksi",
+    "sheet": "X. Migrasi AR Eksternal",
+    "headerRow": 2,
+    "rows": 2716,
+    "cols": 15,
+    "headers": [
+      "NO",
+      "UPT",
+      "ULTG",
+      "GARDU INDUK",
+      "BAY",
+      "MPU",
+      "MODE AR",
+      "MERK AR",
+      "STATUS AR",
+      "Rencana Migrasi Ke AR Inernal",
+      "RENCANA",
+      "RENCANA MINGGU",
+      "REALISASI",
+      "Link Evidance",
+      "KETERANGAN"
+    ],
+    "location": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "metrics": [
+      {
+        "col": 8,
+        "label": "STATUS AR",
+        "kind": "category"
+      },
+      {
+        "col": 6,
+        "label": "MODE AR",
+        "kind": "category"
+      }
+    ]
+  },
+  {
+    "id": "m11",
+    "title": "Scanning ABB RED/REL 670",
+    "group": "Relai Proteksi",
+    "sheet": "XI. Scanning ABB RED REL 670",
+    "headerRow": 1,
+    "rows": 55,
+    "cols": 19,
+    "headers": [
+      "NO",
+      "UPT",
+      "ULTG",
+      "GI",
+      "BAY",
+      "TEG (kV)",
+      "JENIS BAY",
+      "MERK",
+      "TIPE",
+      "FUNSGI",
+      "KLASIFIKASI",
+      "JENIS RELAY",
+      "STATUS OPERASI",
+      "Load Encroachment",
+      "Resetting distance",
+      "Rencana Resetting",
+      "RENCANA MINGGU",
+      "Realisasi Resetting",
+      "Keterangan"
+    ],
+    "location": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "metrics": [
+      {
+        "col": 14,
+        "label": "Resetting distance",
+        "kind": "category"
+      },
+      {
+        "col": 13,
+        "label": "Load Encroachment",
+        "kind": "category"
+      }
+    ]
+  },
+  {
+    "id": "m12",
+    "title": "50DD L90",
+    "group": "Relai Proteksi",
+    "sheet": "XII. 50DD L90",
+    "headerRow": 1,
+    "rows": 37,
+    "cols": 13,
+    "headers": [
+      "NO",
+      "UPT",
+      "ULTG",
+      "GI",
+      "BAY",
+      "TEG (kV)",
+      "JENIS BAY",
+      "MERK",
+      "TIPE",
+      "KONDISI 50DD",
+      "RENCANA",
+      "REALISASI",
+      "BERITA ACARA"
+    ],
+    "location": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "metrics": [
+      {
+        "col": 9,
+        "label": "KONDISI 50DD",
+        "kind": "category"
+      }
+    ]
+  },
+  {
+    "id": "m13",
+    "title": "CB Defect 7VK87",
+    "group": "Relai Proteksi",
+    "sheet": "XIII. CB DEFECT 7VK87",
+    "headerRow": 1,
+    "rows": 135,
+    "cols": 12,
+    "headers": [
+      "NO",
+      "UPT",
+      "ULTG",
+      "GI",
+      "BAY",
+      "TEG (kV)",
+      "JENIS BAY",
+      "MERK",
+      "TIPE",
+      "RENCANA",
+      "REALISASI",
+      "BERITA ACARA"
+    ],
+    "location": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "metrics": [
+      {
+        "col": 10,
+        "label": "REALISASI",
+        "kind": "filled"
+      }
+    ]
+  },
+  {
+    "id": "m14",
+    "title": "Buspro B90",
+    "group": "Gardu Induk",
+    "sheet": "XIV. BUSPRO B90",
+    "headerRow": 1,
+    "rows": 19,
+    "cols": 10,
+    "headers": [
+      "NO",
+      "GI",
+      "UPT",
+      "ULTG",
+      "KONFIGURASI BUSBAR",
+      "MERK / TYPE",
+      "RENCANA",
+      "REALISASI",
+      "BERITA ACARA",
+      "STATUS"
+    ],
+    "location": [
+      2,
+      3,
+      1,
+      null
+    ],
+    "metrics": [
+      {
+        "col": 9,
+        "label": "STATUS",
+        "kind": "category"
+      }
+    ]
+  },
+  {
+    "id": "m15",
+    "title": "SF6 GIS",
+    "group": "Gardu Induk",
+    "sheet": "XV. SF6 GIS",
+    "headerRow": 1,
+    "rows": 92,
+    "cols": 12,
+    "headers": [
+      "NO",
+      "UPT",
+      "ULTG",
+      "GI",
+      "TANGGAL OPERASI",
+      "TERMINAL BLADE SF6",
+      "SERIAL 1ST & 2ND STAGE",
+      "RANGKAIAN TRIP SF6",
+      "RENCANA",
+      "REALISASI",
+      "BA",
+      "KETERANGAN"
+    ],
+    "location": [
+      1,
+      2,
+      3,
+      null
+    ],
+    "metrics": [
+      {
+        "col": 5,
+        "label": "TERMINAL BLADE SF6",
+        "kind": "category"
+      },
+      {
+        "col": 6,
+        "label": "SERIAL 1ST & 2ND STAGE",
+        "kind": "category"
+      },
+      {
+        "col": 7,
+        "label": "RANGKAIAN TRIP SF6",
+        "kind": "category"
+      }
+    ]
+  },
+  {
+    "id": "m16",
+    "title": "Z1 Delay LCD",
+    "group": "Relai Proteksi",
+    "sheet": "XVI. Penambahan Z1 100ms pada LCD",
+    "headerRow": 1,
+    "rows": 795,
+    "cols": 19,
+    "headers": [
+      "UPT",
+      "ULTG",
+      "GI / GITET",
+      "BAY",
+      "STATUS OPERASI",
+      "TAHUN OPERASI",
+      "SERIAL NUMBER",
+      "MERK",
+      "TIPE",
+      "BUATAN",
+      "TEG (kV)",
+      "PHASA",
+      "JENIS RELAY",
+      "KLASIFIKASI",
+      "FUNGSI",
+      "PENAMBAHAN Z1 DELAY 100 ms",
+      "TANGGAL RENCANA",
+      "TANGGAL REALISASI",
+      "BERITA ACARA"
+    ],
+    "location": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "metrics": [
+      {
+        "col": 15,
+        "label": "PENAMBAHAN Z1 DELAY 100 ms",
+        "kind": "category"
+      }
+    ]
+  },
+  {
+    "id": "m17",
+    "title": "Retina",
+    "group": "Sistem DC & EWS",
+    "sheet": "XVII. Kondisi Retina",
+    "headerRow": 1,
+    "rows": 404,
+    "cols": 13,
+    "headers": [
+      "NO",
+      "UPT",
+      "ULTG",
+      "GI",
+      "BAY",
+      "STATUS OPERASI",
+      "TAHUN OPERASI",
+      "SERIAL NUMBER",
+      "MERK",
+      "TIPE",
+      "TERPASANG RETINA?",
+      "KONDISI RETINA",
+      "KETERANGAN ANOMALI"
+    ],
+    "location": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "metrics": [
+      {
+        "col": 10,
+        "label": "TERPASANG RETINA?",
+        "kind": "category"
+      },
+      {
+        "col": 11,
+        "label": "KONDISI RETINA",
+        "kind": "category"
+      }
+    ]
+  },
+  {
+    "id": "m18",
+    "title": "ID Local / Remote LCD",
+    "group": "Relai Proteksi",
+    "sheet": "XVIII. ID LOCAL REMOTE LCD",
+    "headerRow": 1,
+    "rows": 800,
+    "cols": 17,
+    "headers": [
+      "NO",
+      "UPT",
+      "ULTG",
+      "GI / GITET",
+      "BAY",
+      "STATUS OPERASI",
+      "MERK",
+      "TIPE",
+      "KLASIFIKASI",
+      "FUNGSI",
+      "TIPE KOMUNIKASI",
+      "ID LOCAL EKSISTING",
+      "ID REMOTE EKSISTING",
+      "ID LOCAL RESETTING",
+      "ID REMOTE RESETTING",
+      "TANGGAL RESETTING",
+      "STATUS REALISASI"
+    ],
+    "location": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "metrics": [
+      {
+        "col": 16,
+        "label": "STATUS REALISASI",
+        "kind": "category"
+      }
+    ]
+  },
+  {
+    "id": "m19",
+    "title": "Scanning Logic SZP",
+    "group": "Relai Proteksi",
+    "sheet": "XIX. SCANNING LOGIC SZP",
+    "headerRow": 1,
+    "rows": 254,
+    "cols": 15,
+    "headers": [
+      "NO",
+      "UPT",
+      "ULTG",
+      "GI",
+      "BAY",
+      "TEG (kV)",
+      "JENIS BAY",
+      "MERK",
+      "TIPE",
+      "FUNGSI",
+      "KLASIFIKASI",
+      "JENIS RELAY",
+      "ADA FUNGSI SZP",
+      "JUMLAH CT TIAP CUTOFF",
+      "Kesesuaian Logic SZP"
+    ],
+    "location": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "metrics": [
+      {
+        "col": 14,
+        "label": "Kesesuaian Logic SZP",
+        "kind": "category"
+      },
+      {
+        "col": 12,
+        "label": "ADA FUNGSI SZP",
+        "kind": "category"
+      }
+    ]
+  }
+];
+
+"use strict";
+const $=id=>document.getElementById(id);
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=String(txt);return e};
+const fmt=v=>new Intl.NumberFormat("id-ID",{maximumFractionDigits:2}).format(v);
+const norm=v=>String(v??"").trim().replace(/\s+/g," ");
+const unique=a=>[...new Set(a.filter(Boolean))].sort((x,y)=>x.localeCompare(y,"id",{numeric:true}));
+const LM={id:"lm",title:"Lead Measure 2026",sheet:"LM ULTG 2026",group:"Program Kerja"};
+let datasets={}, errors={}, mode="demo", token=null, sessionConfig=null, lastSync=null;
+let page="overview", metric=0, currentPage=1, filters={upt:"",ultg:"",gi:"",bay:"",status:"",q:""};
+let renderedRows=[], renderedHeaders=[], lastSummary="";
+const pageSize=25;
+function getModule(){return MODULES.find(m=>m.id===page)}
+function resetFilters(){filters={upt:"",ultg:"",gi:"",bay:"",status:"",q:""};metric=0;currentPage=1}
+function makeDemo(){
+ const data={};
+ for(const m of MODULES){
+  const n=9+(Number(m.id.slice(1))*7)%34;
+  const r=[];
+  for(let i=0;i<n;i++){
+   const row=Array(m.cols).fill(""); if(m.location[0]!==0)row[0]=String(i+1);
+   const u=i%3, lu=i%6; row[m.location[0]]="UPT Demo "+["A","B","C"][u];row[m.location[1]]="ULTG Demo "+(lu+1);row[m.location[2]]="GI Demo "+String(i%12+1).padStart(2,"0");
+   if(m.location[3]!==null)row[m.location[3]]="Bay Demo "+(i%4+1);
+   m.headers.forEach((h,j)=>{if(!row[j]&&/MERK|TIPE|TYPE/i.test(h))row[j]="Relai Demo";if(!row[j]&&/TEG \(kV\)/i.test(h))row[j]=i%3===0?"500":"150"});
+   m.metrics.forEach((s,idx)=>{row[s.col]=s.kind==="filled"?(i%5?"15/12/2026":""):(i%7===0?"Belum":i%6===0?"Perlu verifikasi":"Sudah");if(/AKTIF/i.test(s.label))row[s.col]=i%5?"Aktif":"Nonaktif";if(/KONDISI RETINA/.test(s.label))row[s.col]=i%6?"Normal":"Anomali";if(/MODE AR/.test(s.label))row[s.col]=i%6?"Internal":"Eksternal";if(/READY/.test(s.label))row[s.col]=i%5?"Ready":"Belum ready";});
+   r.push(row);
+  }
+  data[m.id]={headers:m.headers,rows:r,origin:"demo"};
+ }
+ data.lm={origin:"demo",rows:Array.from({length:30},(_,i)=>({upt:"UPT Demo "+["A","B","C"][i%3],ultg:"ULTG Demo "+(i%6+1),program:["Rekomisioning","Standarisasi logic","Pemasangan Retina","Pengujian Proteksi","Implementasi Non-Cascade"][Math.floor(i/6)],target:6+i%7,real:Math.max(0,6+i%7+(i%4-2))}))};
+ return data;
+}
+function demo(){datasets=makeDemo();errors={};mode="demo";token=null;sessionConfig=null;lastSync=null;resetFilters();render()}
+function stat(label,value,note){const a=el("article","stat");a.append(el("div","stat-label",label),el("div","stat-value",value),el("div","stat-note",note));return a}
+function section(title,subtitle){const p=el("section","panel"),h=el("div","section-head"),l=el("div");l.append(el("h2","",title));if(subtitle)l.append(el("p","",subtitle));h.append(l);p.append(h);return {p,h}}
+function nav(){const n=$("nav");n.replaceChildren();const add=(id,title,icon)=>{let b=el("button","nav-btn"+(page===id?" active":""));b.append(el("span","nav-icon",icon),el("span","",title));b.onclick=()=>navigate(id);n.append(b)};add("overview","Ringkasan","▦");add("lm",LM.title,"▥");for(const group of ["Gardu Induk","Relai Proteksi","Sistem DC & EWS"]){n.append(el("div","nav-group",group.toUpperCase()));MODULES.filter(m=>m.group===group).forEach(m=>add(m.id,m.title,"·"))}}
+function navigate(id){if(id!=="overview"&&id!=="lm"&&!MODULES.some(m=>m.id===id))id="overview";page=id;resetFilters();if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);$("sidebar").classList.remove("open");render()}
+window.addEventListener("hashchange",()=>navigate(location.hash.slice(1)));
+function modeUI(){
+ $("mode-dot").className="dot"+(mode==="demo"?" demo":"");
+ $("mode-label").textContent=mode==="demo"?"DATA DEMO":mode==="live"?"GOOGLE SHEETS · READ ONLY":"DATA IMPOR CSV";
+ $("sync-label").textContent=mode==="demo"?"Simulasi, bukan kondisi aktual":lastSync?"Dimuat "+lastSync.toLocaleString("id-ID",{timeZone:"Asia/Jakarta"}):"Belum dimuat";
+ $("notice").textContent=mode==="demo"?"Mode demo aktif. Angka dan lokasi di bawah hanya simulasi. Pilih Sumber data untuk menghubungkan spreadsheet asli.":Object.keys(errors).length?"Sebagian sumber tidak termuat: "+Object.values(errors).join(" · "):mode==="import"?"Data berasal dari CSV yang diimpor. Modul yang belum diimpor ditandai tidak tersedia.":"Data hanya dibaca dari Google Sheets; tidak ada perubahan pada file sumber.";
+}
+function rowLoc(m,row,key){const i=m.location[["upt","ultg","gi","bay"].indexOf(key)];return i===null||i===undefined?"":norm(row[i])}
+function recordRows(m){return datasets[m.id]?.rows??[]}
+function lmatches(obj,ignore){return ["upt","ultg"].every(k=>k===ignore||!filters[k]||obj[k]===filters[k])&&(!filters.q||norm(obj.program).toLowerCase().includes(filters.q.toLowerCase()))}
+function matches(m,row,ignore){
+ for(const key of ["upt","ultg","gi","bay"]){if(key!==ignore&&filters[key]&&rowLoc(m,row,key)!==filters[key])return false}
+ if(page!=="overview"&&ignore!=="status"&&filters.status&&metricValue(m,row)!==filters.status)return false;
+ if(filters.q&&!row.some(v=>norm(v).toLowerCase().includes(filters.q.toLowerCase())))return false;
+ return true
+}
+function records(m,ignore){return recordRows(m).filter(r=>matches(m,r,ignore))}
+function metricValue(m,row){const s=m.metrics[metric]??m.metrics[0];if(s.kind==="filled")return norm(row[s.col])?"Terisi":"Belum terisi";return norm(row[s.col])||"Tidak diisi"}
+function sourceRows(){return MODULES.flatMap(m=>recordRows(m).map(r=>({m,r,u:rowLoc(m,r,"upt"),l:rowLoc(m,r,"ultg"),g:rowLoc(m,r,"gi"),b:rowLoc(m,r,"bay")})))}
+function opts(key){
+ if(page==="lm"){return unique((datasets.lm?.rows??[]).filter(r=>key==="upt"||!filters.upt||r.upt===filters.upt).map(r=>r[key]))}
+ const ms=page==="overview"?MODULES:[getModule()];
+ const hierarchy=["upt","ultg","gi","bay"];
+ const vals=[];
+ for(const m of ms){for(const r of recordRows(m)){
+  if(key==="status"){if(matches(m,r,"status"))vals.push(metricValue(m,r));continue}
+  if(hierarchy.slice(0,hierarchy.indexOf(key)).every(k=>!filters[k]||rowLoc(m,r,k)===filters[k]))vals.push(rowLoc(m,r,key))
+ }}
+ return unique(vals)
+}
+function selector(key,label){const box=el("div","filter"),l=el("label","",label),s=el("select");l.htmlFor="flt-"+key;s.id=l.htmlFor;s.append(new Option("Semua "+label,""));for(const v of opts(key))s.append(new Option(v,v));if(![...s.options].some(o=>o.value===filters[key]))filters[key]="";s.value=filters[key];s.onchange=()=>{filters[key]=s.value;const h=["upt","ultg","gi","bay"];const i=h.indexOf(key);if(i>=0){h.slice(i+1).forEach(x=>filters[x]="");filters.status=""}currentPage=1;render()};box.append(l,s);return box}
+function renderFilters(){
+ const p=$("filters");p.replaceChildren(selector("upt","UPT"),selector("ultg","ULTG"));if(page!=="lm"){p.append(selector("gi","Gardu Induk"));if(page==="overview"||getModule().location[3]!==null)p.append(selector("bay","Bay"));if(page!=="overview")p.append(selector("status","Status"))}
+ const b=el("div","filter search"),l=el("label","","Pencarian"),input=el("input");l.htmlFor="search";input.id="search";input.placeholder="Cari lokasi, program, atau data…";input.value=filters.q;input.addEventListener("input",()=>{filters.q=input.value;currentPage=1;renderContent();});b.append(l,input);p.append(b);
+ const clear=el("button","button secondary","Reset");clear.onclick=()=>{resetFilters();render()};p.append(clear)
+}
+function barChart(counts,maxCount=10){
+ const p=el("div","bars"),arr=[...counts.entries()].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,maxCount);if(!arr.length)return el("div","empty-state","Tidak ada data sesuai filter.");
+ const max=Math.max(...arr.map(x=>x[1]),1);
+ arr.forEach(([k,n])=>{let r=el("div","bar-row"),tr=el("div","track"),fi=el("div","fill");fi.style.width=(n/max*100)+"%";tr.append(fi);r.append(el("div","bar-label",k),tr,el("div","bar-value",fmt(n)));p.append(r)});return p
+}
+function counts(a){const c=new Map();for(const v of a){c.set(v,(c.get(v)||0)+1)}return c}
+function overview(){
+ const rows=MODULES.flatMap(m=>records(m).map(r=>({m,r})));
+ const available=MODULES.filter(m=>datasets[m.id]).length;
+ $("stats").replaceChildren(stat("Modul monitoring",available+" / "+MODULES.length,"Tab yang berhasil dimuat"),stat("Jumlah baris data",fmt(rows.length),"Akumulasi baris, bukan aset unik"),stat("Gardu induk",fmt(new Set(rows.map(({m,r})=>rowLoc(m,r,"gi")).filter(Boolean)).size),"Nama GI unik dalam filter"),stat("UPT",fmt(new Set(rows.map(({m,r})=>rowLoc(m,r,"upt")).filter(Boolean)).size),"UPT dengan data sesuai filter"));
+ const content=$("content");content.replaceChildren();
+ const chartLayout=el("div","section-layout"),a=section("Sebaran monitoring per UPT","Jumlah baris di seluruh modul, bukan jumlah peralatan unik"),b=section("Modul dengan baris terbanyak","Top 7 berdasarkan filter saat ini");
+ a.p.append(barChart(counts(rows.map(({m,r})=>rowLoc(m,r,"upt")||"UPT belum diisi"))));
+ b.p.append(barChart(new Map(MODULES.filter(m=>datasets[m.id]).map(m=>[m.title,records(m).length])),7));chartLayout.append(a.p,b.p);content.append(chartLayout);
+ const c=section("Monitoring teknis","Pilih modul untuk melihat detail, status, dan lokasi");const grid=el("div","module-grid");MODULES.forEach(m=>{const card=el("button","module-card"),top=el("div","module-top");top.append(el("span","",m.group),el("span","pill"+(datasets[m.id]?"":" empty"),datasets[m.id]?"Dimuat":"Belum dimuat"));const foot=el("div","module-foot");foot.append(el("span","count",datasets[m.id]?fmt(records(m).length):"—"),el("span","","Buka detail →"));card.append(top,el("div","module-title",m.title),foot);card.onclick=()=>navigate(m.id);grid.append(card)});c.p.append(grid);content.append(c.p)
+}
+function moduleView(m){
+ const rows=records(m),d=datasets[m.id],s=m.metrics[metric]??m.metrics[0],c=counts(rows.map(r=>metricValue(m,r))),nonblank=rows.filter(r=>norm(r[s.col])).length,top=[...c.entries()].filter(([v])=>v!=="Tidak diisi").sort((a,b)=>b[1]-a[1])[0];
+ $("stats").replaceChildren(stat("Baris sesuai filter",d?fmt(rows.length):"—","Baris dari tab sumber"),stat("Gardu induk",d?fmt(new Set(rows.map(r=>rowLoc(m,r,"gi")).filter(Boolean)).size):"—","Nama GI unik"),stat("Parameter terisi",d?fmt(nonblank):"—",s.label),stat("Status terbanyak",top?top[0]:"—",top?fmt(top[1])+" baris":"Tidak ada data"));
+ const content=$("content");content.replaceChildren();
+ const layout=el("div","section-layout"),a=section("Sebaran status",s.label),metricSelect=el("select","metric-select");m.metrics.forEach((x,i)=>metricSelect.append(new Option(x.label,i)));metricSelect.value=metric;metricSelect.onchange=()=>{metric=Number(metricSelect.value);filters.status="";currentPage=1;render()};a.h.append(metricSelect);a.p.append(barChart(c));const b=section("Distribusi per UPT","Baris sesuai filter");b.p.append(barChart(counts(rows.map(r=>rowLoc(m,r,"upt")||"UPT belum diisi"))));layout.append(a.p,b.p);content.append(layout);
+ const header=d?.headers??m.headers;
+ const indices=header.map((h,i)=>h?i:null).filter(i=>i!==null);
+ renderedHeaders=indices.map(i=>header[i]);renderedRows=rows.map(r=>indices.map(i=>r[i]??""));
+ lastSummary="*MONITORING HARPRO – "+m.title.toUpperCase()+"*\n"+(mode==="demo"?"⚠️ DATA DEMO\n":"")+"UPT: "+(filters.upt||"Seluruh UPT")+"\nULTG: "+(filters.ultg||"Seluruh ULTG")+"\nJumlah baris: "+rows.length+"\nParameter: "+s.label+"\n"+[...c.entries()].map(([k,v])=>"• "+k+": "+v).join("\n");
+ content.append(tablePanel("Detail monitoring",d?m.sheet:"Sumber ini belum dimuat",renderedHeaders,renderedRows))
+}
+function leadView(){
+ const rows=(datasets.lm?.rows??[]).filter(r=>lmatches(r)),known=rows.filter(r=>Number.isFinite(r.target)&&r.target>0&&Number.isFinite(r.real)),done=known.filter(r=>r.real>=r.target).length,programs=unique(rows.map(r=>r.program));
+ $("stats").replaceChildren(stat("Program",fmt(programs.length),"Lead Measure"),stat("ULTG",fmt(unique(rows.map(r=>r.ultg)).length),"Sesuai filter"),stat("Target tercapai",fmt(done),"Kombinasi program–ULTG"),stat("Belum tercapai",fmt(known.length-done),"Hanya target > 0 dan realisasi terisi"));
+ const p=$("content");p.replaceChildren();const a=section("Capaian per program","Jumlah ULTG yang telah memenuhi target; target 0 atau data kosong tidak dihitung."),c=el("div","bars");
+ for(const program of programs){const set=known.filter(r=>r.program===program),k=set.filter(r=>r.real>=r.target).length;const line=el("div","bar-row"),tr=el("div","track"),f=el("div","fill");f.style.width=(set.length?k/set.length*100:0)+"%";tr.append(f);line.append(el("div","bar-label",program),tr,el("div","bar-value",k+"/"+set.length));c.append(line)}a.p.append(programs.length?c:el("div","empty-state","Belum ada data Lead Measure."));p.append(a.p);
+ renderedHeaders=["UPT","ULTG","Lead Measure","Target","Realisasi","Pencapaian (%)"];
+ renderedRows=rows.map(r=>[r.upt,r.ultg,r.program,Number.isFinite(r.target)?r.target:"",Number.isFinite(r.real)?r.real:"",r.target>0&&Number.isFinite(r.real)?(r.real/r.target*100).toFixed(1):""]);
+ lastSummary="*LEAD MEASURE HARPRO 2026*\n"+(mode==="demo"?"⚠️ DATA DEMO\n":"")+"UPT: "+(filters.upt||"Seluruh UPT")+"\nULTG: "+(filters.ultg||"Seluruh ULTG")+"\nTarget tercapai: "+done+" / "+known.length+" kombinasi program–ULTG";
+ p.append(tablePanel("Detail Lead Measure", "Target dan realisasi per ULTG (kolom subtotal UPT tidak dijumlahkan ulang).",renderedHeaders,renderedRows))
+}
+function tablePanel(title,desc,headers,rows){
+ const {p,h}=section(title,desc),tools=el("div","table-tools"),copy=el("button","button secondary","Salin ringkasan WA"),csv=el("button","button secondary","Unduh CSV");copy.onclick=()=>copyText(lastSummary);csv.onclick=()=>downloadCSV(headers,rows);csv.disabled=!rows.length;tools.append(copy,csv);h.append(tools);
+ if(!rows.length){p.append(el("div","empty-state","Tidak ada baris data. Coba reset filter atau muat sumber data."));return p}
+ const wrap=el("div","table-wrap"),table=el("table","data-table"),thead=el("thead"),tr=el("tr");headers.forEach(v=>tr.append(el("th","",v)));thead.append(tr);table.append(thead);const body=el("tbody"),n=Math.max(1,Math.ceil(rows.length/pageSize));currentPage=Math.min(currentPage,n);
+ rows.slice((currentPage-1)*pageSize,currentPage*pageSize).forEach(row=>{const r=el("tr");row.forEach(v=>r.append(el("td","",v===""?"—":v)));body.append(r)});table.append(body);wrap.append(table);p.append(wrap);
+ const pag=el("div","pagination"),buttons=el("div","table-tools"),prev=el("button","button secondary","← Sebelumnya"),next=el("button","button secondary","Berikutnya →");prev.disabled=currentPage<=1;next.disabled=currentPage>=n;prev.onclick=()=>{currentPage--;renderContent()};next.onclick=()=>{currentPage++;renderContent()};buttons.append(prev,next);pag.append(el("span","",fmt((currentPage-1)*pageSize+1)+"–"+fmt(Math.min(currentPage*pageSize,rows.length))+" dari "+fmt(rows.length)+" baris"),buttons);p.append(pag);return p
+}
+function renderContent(){if(page==="overview")overview();else if(page==="lm")leadView();else moduleView(getModule())}
+function render(){const m=getModule();$("page-title").textContent=m?m.title:page==="lm"?"Lead Measure Harpro 2026":"Ringkasan Monitoring";$("page-desc").textContent=m?"Kesiapan, status, dan tindak lanjut berdasarkan tab "+m.sheet:page==="lm"?"Monitoring target dan realisasi Lead Measure per ULTG.":"Pantau kesiapan program proteksi di seluruh wilayah UIT JBB.";$("crumb").textContent=m?.title??(page==="lm"?"Lead Measure":"Ringkasan");nav();modeUI();renderFilters();renderContent()}
+function toast(s){$("toast").textContent=s;$("toast").style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>$("toast").style.display="none",3300)}
+async function copyText(s){try{await navigator.clipboard.writeText(s);toast("Ringkasan tersalin.")}catch{const t=el("textarea");t.value=s;document.body.append(t);t.select();try{if(!document.execCommand("copy"))throw Error();toast("Ringkasan tersalin.")}catch{toast("Tidak dapat menyalin otomatis. Gunakan HTTPS.")}t.remove()}}
+function downloadCSV(headers,rows){const safe=v=>{v=String(v??"");if(/^[\s]*[=+\-@]/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"'};const b=new Blob(["\ufeff"+[headers,...rows].map(r=>r.map(safe).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"});const url=URL.createObjectURL(b),a=el("a");a.href=url;a.download="HARPRO_"+page+(mode==="demo"?"_DEMO":"")+".csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),500)}
+function col(n){let s="";while(n){n--;s=String.fromCharCode(65+n%26)+s;n=Math.floor(n/26)}return s}
+function parseModule(m,values){
+ const h=values[m.headerRow-1]??[];const expected=m.headers;
+ const headers=expected.map((x,i)=>norm(h[i])||x);
+ for(const i of m.location.filter(i=>i!==null)){if(norm(h[i]).toLowerCase()!==norm(expected[i]).toLowerCase())throw Error("Header lokasi berbeda dari mapping V1")}
+ for(const s of m.metrics){if(norm(h[s.col]).toLowerCase()!==norm(expected[s.col]).toLowerCase())throw Error("Header parameter berbeda dari mapping V1")}
+ return {headers,rows:values.slice(m.headerRow).map(row=>Array.from({length:m.cols},(_,i)=>row[i]??"")).filter(row=>norm(row[m.location[2]])&&!/^(total|jumlah|subtotal|grand total)$/i.test(norm(row[m.location[0]]))&&!/^(total|jumlah|subtotal|grand total)$/i.test(norm(row[m.location[2]]))),origin:mode}
+}
+function number(v){if(v===null||v===undefined||norm(v)===""||typeof v==="boolean")return NaN;if(typeof v==="number")return v;const s=norm(v);if(!/^[+-]?\d+(?:[.,]\d+)*$/.test(s))return NaN;return Number(s.includes(",")?s.replaceAll(".","").replace(",","."):s.replace(/\.(?=\d{3}(?:\.|$))/g,""))}
+function parseLM(data){
+ const group=data[0]??[], names=data[1]??[],kind=data[2]??[];if(norm(names[2]).toLowerCase()!=="lead measure")throw Error("Header Lead Measure tidak sesuai");
+ const locations=[];let upt="";
+ for(let j=3;j<51;j+=2){if(norm(group[j]))upt=norm(group[j]).replace(/^4DX\s+/i,"");const ultg=norm(names[j]);if(ultg&&upt&&ultg.toUpperCase()!=="UPT"&&norm(kind[j]).toUpperCase()==="TARGET"&&norm(kind[j+1]).toUpperCase()==="REAL")locations.push({upt,ultg:"ULTG "+ultg,col:j})}
+ if(!locations.length)throw Error("Pasangan Target/Real tidak ditemukan");
+ const rows=[];
+ for(const line of data.slice(3)){if(!/^\d+(?:\.0)?$/.test(norm(line[1]))||!norm(line[2]))continue;for(const l of locations){let target=number(line[l.col]),real=number(line[l.col+1]);if(!Number.isFinite(target)&&!Number.isFinite(real))continue;rows.push({upt:l.upt,ultg:l.ultg,program:norm(line[2]),target,real})}}
+ return {rows,origin:mode}
+}
+function parseCSV(text){text=text.replace(/^\ufeff/,"");let rows=[],row=[],field="",quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'){if(text[i+1]==='"'){field+='"';i++}else quoted=false}else field+=c}else if(c==='"'&&field===""){quoted=true}else if(c===","){row.push(field);field=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&text[i+1]==="\n")i++;row.push(field);rows.push(row);row=[];field=""}else field+=c}if(quoted)throw Error("CSV tidak valid: tanda kutip belum ditutup.");if(field||row.length){row.push(field);rows.push(row)}return rows}
+function sheetId(value){const v=norm(value);return v.match(/\/spreadsheets\/d\/([A-Za-z0-9_-]+)/)?.[1]??(/^[A-Za-z0-9_-]{20,}$/.test(v)?v:"")}
+function loadGIS(){return new Promise((resolve,reject)=>{if(window.google?.accounts?.oauth2){resolve();return}const script=el("script");script.src="https://accounts.google.com/gsi/client";script.async=true;script.onload=()=>resolve();script.onerror=()=>reject(Error("Google Identity tidak dapat dimuat."));document.head.append(script)})}
+async function fetchRange(id,sheet,range){const a1="'"+sheet.replaceAll("'","''")+"'!"+range;const url="https://sheets.googleapis.com/v4/spreadsheets/"+encodeURIComponent(id)+"/values/"+encodeURIComponent(a1)+"?valueRenderOption=UNFORMATTED_VALUE&dateTimeRenderOption=FORMATTED_STRING";const res=await fetch(url,{headers:{Authorization:"Bearer "+token},cache:"no-store"});if(!res.ok){let msg=res.status===403?"akses ditolak / API belum aktif":res.status===401?"sesi Google berakhir":res.status===404?"spreadsheet atau tab tidak ditemukan":"HTTP "+res.status;throw Error(msg)}return (await res.json()).values??[]}
+async function refreshLive(){
+ if(!sessionConfig||!token){toast("Hubungkan Google Sheets terlebih dahulu.");return}
+ // Clear prior/demo data immediately; no demo values can appear as live.
+ mode="live";datasets={};errors={};lastSync=null;render();$("refresh").disabled=true;$("notice").textContent="Memuat data Google Sheets…";
+ try{
+  const jobs=MODULES.map(m=>({key:m.id,title:m.title,run:async()=>parseModule(m,await fetchRange(sessionConfig.monitor,m.sheet,"A1:"+col(m.cols)))}));
+  if(sessionConfig.lead)jobs.push({key:"lm",title:LM.title,run:async()=>parseLM(await fetchRange(sessionConfig.lead,LM.sheet,"A1:BB"))});
+  // Limited parallelism avoids overwhelming the Sheets API.
+  for(let k=0;k<jobs.length;k+=4){await Promise.all(jobs.slice(k,k+4).map(async job=>{try{datasets[job.key]=await job.run()}catch(e){errors[job.key]=job.title+": "+e.message}}))}
+  lastSync=new Date();if(!Object.keys(datasets).length)toast("Tidak ada tab berhasil dimuat. Periksa akses dan konfigurasi.");else toast("Data berhasil dimuat.");
+ }finally{$("refresh").disabled=false;resetFilters();render()}
+}
+$("source-form").onsubmit=async e=>{e.preventDefault();const status=$("dialog-status"),client=norm($("oauth-id").value),monitor=sheetId($("monitor-id").value),lead=sheetId($("lead-id").value);
+ if(!client.endsWith(".apps.googleusercontent.com")||!monitor||($("lead-id").value.trim()&&!lead)){status.textContent="Periksa OAuth Client ID dan URL/ID spreadsheet.";return}
+ status.textContent="Menyiapkan login Google…";
+ try{await loadGIS();const tc=google.accounts.oauth2.initTokenClient({client_id:client,scope:"https://www.googleapis.com/auth/spreadsheets.readonly",callback:async response=>{if(response.error||!response.access_token){status.textContent="Login gagal: "+(response.error??"Token tidak tersedia");return}token=response.access_token;sessionConfig={monitor,lead};$("source-dialog").close();await refreshLive()},error_callback:err=>{status.textContent="Login tidak selesai: "+(err.type??"")}});tc.requestAccessToken({prompt:"consent"})}catch(e){status.textContent=e.message}
+};
+$("import-btn").onclick=async()=>{const file=$("import-file").files[0],id=$("import-module").value,s=$("dialog-status");if(!file){s.textContent="Pilih file CSV dahulu.";return}try{const data=parseCSV(await file.text()),m=MODULES.find(x=>x.id===id),parsed=id==="lm"?parseLM(data):parseModule(m,data);if(mode!=="import"){datasets={};errors={};token=null;sessionConfig=null;}mode="import";datasets[id]=parsed;lastSync=new Date();$("source-dialog").close();navigate(id);toast("CSV berhasil diimpor: "+parsed.rows.length+" baris.")}catch(e){s.textContent=e.message}};
+$("connect").onclick=()=>{$("dialog-status").textContent="";$("import-module").value=page==="overview"?"m1":page;$("source-dialog").showModal()};
+$("close-dialog").onclick=()=>$("source-dialog").close();
+$("reset-demo").onclick=()=>{$("source-dialog").close();demo()};
+$("refresh").onclick=()=>{if(mode==="live")refreshLive();else if(mode==="demo"){demo();toast("Data demo dimuat ulang.")}else toast("Untuk memperbarui CSV, impor kembali file terbaru.")};
+$("theme").onclick=()=>{document.documentElement.classList.toggle("dark");try{localStorage.setItem("harpro-theme",document.documentElement.classList.contains("dark")?"dark":"light")}catch{}};
+$("menu").onclick=()=>$("sidebar").classList.toggle("open");
+document.addEventListener("click",e=>{if($("sidebar").classList.contains("open")&&!$("sidebar").contains(e.target)&&!$("menu").contains(e.target))$("sidebar").classList.remove("open")});
+[...MODULES,LM].forEach(m=>$("import-module").append(new Option(m.title,m.id)));
+try{if(localStorage.getItem("harpro-theme")==="dark")document.documentElement.classList.add("dark")}catch{}
+datasets=makeDemo();navigate(location.hash.slice(1)||"overview");
+
+</script>
+</body></html>
