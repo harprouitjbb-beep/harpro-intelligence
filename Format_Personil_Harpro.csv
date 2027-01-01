@@ -1,0 +1,8 @@
+﻿ID,Nama,Jabatan,Atasan ID,Urutan,Foto URL,Catatan
+muhajir,MUHAJIR,Manager Pemeliharaan Proteksi dan Meter,,1,,
+afri,AFRI RIZKI WIJAYA,Assistant Manager Asesmen Proteksi dan…,muhajir,2,,Jabatan lengkap perlu dilengkapi.
+eko,EKO SETIAWAN,Senior Officer Pemeliharaan Proteksi…,muhajir,3,,Jabatan lengkap perlu dilengkapi.
+yudha,YUDHA NUGROHO,Assistant Manager Pengendalian…,muhajir,4,,Jabatan lengkap perlu dilengkapi.
+nyoman,NYOMAN KANADATANTRA…,Officer Asesmen Proteksi dan Catu Daya,afri,5,,Nama lengkap perlu dilengkapi.
+idam,IDAM FIRDAUS,Senior Officer Pengendalian…,yudha,6,,Jabatan lengkap perlu dilengkapi.
+irvan,IRVAN LEWI,Senior Officer Pengendalian…,yudha,7,,Jabatan lengkap perlu dilengkapi.
