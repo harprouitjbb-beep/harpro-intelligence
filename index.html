@@ -482,6 +482,56 @@ table{font-size:11px}th,td{padding:8px 7px}
 @media(max-width:1000px){.ahi-inventory-charts.is-relay{grid-template-columns:minmax(0,1fr)}.ahi-inventory-donut{grid-template-columns:minmax(112px,.8fr) minmax(0,1.25fr);gap:13px}.inventory-ring{width:min(100%,145px)}}
 @media(max-width:740px){.shell{display:block}.sidebar{width:196px;padding:17px 10px}.workspace{padding:13px 10px}.topbar{padding:7px 10px}.intro h1{font-size:23px}.ahi-kpi-value{font-size:22px}.ahi-inventory-donut{min-height:135px;grid-template-columns:minmax(95px,.75fr) minmax(0,1.25fr);gap:8px}.inventory-ring{width:min(100%,126px)}.inventory-legend-row{font-size:10px;padding:6px 2px}.inventory-ring-center strong{font-size:17px}}
 @media(max-width:380px){.ahi-inventory-donut{grid-template-columns:1fr;gap:7px}.inventory-legend-row{font-size:11px}.inventory-ring{width:126px}}
+
+/* V12 — 2-row filters, numbered priority ranking, accessible GI detail dialog */
+.ahi-filter-row.ahi-filter-two,.ahi-filter-row.ahi-filter-two.has-relay-kind{display:flex;flex-direction:column;gap:7px;padding-bottom:4px;overflow-x:auto;overflow-y:hidden}
+.ahi-filter-line{display:grid;gap:7px;align-items:end;min-width:0;width:100%}
+.ahi-filter-location{grid-template-columns:minmax(90px,.8fr) minmax(100px,1fr) minmax(145px,1.4fr) minmax(140px,1.4fr) minmax(135px,1.2fr)}
+.ahi-filter-attributes{grid-template-columns:repeat(4,minmax(93px,1fr)) auto}
+.ahi-filter-two.has-relay-kind .ahi-filter-attributes{grid-template-columns:minmax(100px,1fr) minmax(112px,1fr) minmax(112px,1fr) minmax(120px,1.1fr) minmax(100px,.9fr) auto}
+.ahi-filter-two .reset-filter{min-height:31px;justify-content:center}
+.ahi-filter-two .reset-filter span:last-child{display:inline}
+#ahi-priority-table{max-height:400px;overflow:auto}
+#ahi-priority-table th{position:sticky;top:0;z-index:1}
+#ahi-priority-table th:first-child,#ahi-priority-table td:first-child{width:42px;text-align:center}
+#ahi-priority-table th:nth-child(2),#ahi-priority-table td:nth-child(2),#ahi-brand-table td:nth-child(2),#ahi-brand-table th:nth-child(2),.ahi-tech-types th:nth-child(3),.ahi-tech-types td:nth-child(3){text-align:left}
+#ahi-priority-table tr:hover td{background:var(--soft)}
+#ahi-priority-table .ahi-linkbtn{font-weight:680}
+#ahi-bay-table td:first-child{width:37px}
+.ahi-gi-dialog{width:min(680px,calc(100vw - 26px));max-height:min(84vh,760px);max-height:min(84dvh,760px);padding:0;border:1px solid var(--line);border-radius:15px;background:var(--card);color:var(--ink);box-shadow:0 24px 70px #061d3466;overflow:hidden}
+.ahi-gi-dialog[open]{display:flex;flex-direction:column}
+.ahi-gi-dialog::backdrop{background:#091d2e80;backdrop-filter:blur(2px)}
+.ahi-gi-dialog-head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ahi-gi-dialog-symbol{display:grid;place-items:center;background:var(--soft);color:var(--accent);border-radius:8px;width:34px;height:34px;flex:0 0 34px}
+.ahi-gi-dialog-symbol .icon{width:20px;height:20px}
+.ahi-gi-dialog-heading{flex:1;min-width:0}
+.ahi-gi-dialog-head h2{margin:0;font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.ahi-gi-dialog-head p{margin:4px 0 0;font-size:10px;color:var(--muted)}
+.ahi-gi-x{font-size:21px;line-height:1;padding:4px;width:32px}
+.ahi-gi-dialog-body{padding:12px 15px;overflow:auto;min-height:0;display:grid;gap:10px;overscroll-behavior:contain}
+.ahi-gi-dialog-foot{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:10px 15px}
+.ahi-gi-asset{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 11px;min-width:0}
+.ahi-gi-asset-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:9px;border-bottom:1px solid var(--line);font-size:12px}
+.ahi-gi-asset-top>b{overflow-wrap:anywhere}
+.ahi-gi-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 10px;padding:10px 0}
+.ahi-gi-field{min-width:0}
+.ahi-gi-field>span{display:block;font-size:10px;color:var(--muted);margin-bottom:3px}
+.ahi-gi-field>strong{display:block;font-size:11px;line-height:1.4;overflow-wrap:anywhere}
+.ahi-gi-scores{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 9px}
+.ahi-gi-score{display:inline-flex;align-items:center;gap:4px;font-size:10px;color:var(--muted)}
+.ahi-gi-reason{border-left:3px solid var(--accent);background:var(--card);padding:9px 10px;border-radius:0 6px 6px 0;font-size:11px;line-height:1.4}
+.ahi-gi-reason>b,.ahi-gi-source-line>b{font-size:10px;color:var(--muted)}
+.ahi-gi-reason>p,.ahi-gi-source-line>p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.ahi-gi-source-line{margin-top:8px;border-top:1px solid var(--line);padding-top:6px;font-size:11px;line-height:1.4}
+.ahi-gi-evidence{margin-top:8px;border:1px solid var(--line);border-radius:7px;padding:7px 8px;font-size:11px}
+.ahi-gi-evidence summary{cursor:pointer;font-weight:650;color:var(--accent)}
+.ahi-gi-tests{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:8px}
+.ahi-gi-test{display:grid;gap:3px;background:var(--card);padding:6px 7px;border:1px solid var(--line);border-radius:5px;overflow-wrap:anywhere;line-height:1.3}
+.ahi-gi-test span{color:var(--muted);font-size:10px}.ahi-gi-test b{font-size:11px}
+.ahi-gi-test.warning{border-left:3px solid var(--danger)}
+.ahi-gi-test.warning b{color:var(--danger)}
+@media(max-width:1050px){.ahi-filter-line{min-width:650px}}
+@media(max-width:740px){.ahi-gi-dialog{width:calc(100vw - 18px);max-height:88dvh}.ahi-gi-dialog-head{padding:11px 12px}.ahi-gi-dialog-body{padding:9px 10px}.ahi-gi-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.ahi-gi-dialog-foot{padding:8px 10px}.ahi-gi-tests{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -552,18 +602,20 @@ table{font-size:11px}th,td{padding:8px 7px}
   <div id="ahi-data" hidden>
     <section class="card filter-panel ahi-filter-panel">
       <div class="filter-top"><div><span class="filter-heading" data-id="Filter Data AHI" data-en="AHI Filters">Filter Data AHI</span><span class="filter-scope" id="ahi-scope">UIT JBB</span><span class="filter-count" id="ahi-count">—</span></div><div class="source-links"><span data-icon="sheet"></span><a id="ahi-source" href="#" target="_blank" rel="noopener noreferrer">Google Sheets API</a></div></div>
-      <div class="ahi-filter-row" id="ahi-filter-row">
+      <div class="ahi-filter-row ahi-filter-two" id="ahi-filter-row"><div class="ahi-filter-line ahi-filter-location">
         <div class="filter-field"><label for="ahi-upt">UPT</label><select class="select" id="ahi-upt"></select></div>
         <div class="filter-field"><label for="ahi-ultg">ULTG</label><select class="select" id="ahi-ultg"></select></div>
         <div class="filter-field"><label for="ahi-gi" data-id="Gardu Induk" data-en="Substation">Gardu Induk</label><select class="select" id="ahi-gi"></select></div>
         <div class="filter-field"><label for="ahi-bay">Bay / Unit</label><select class="select" id="ahi-bay"></select></div>
+        <div class="filter-field"><label for="ahi-function" id="ahi-function-label">Fungsi</label><select class="select" id="ahi-function"></select></div>
+        </div><div class="ahi-filter-line ahi-filter-attributes">
         <div class="filter-field"><label for="ahi-brand" data-id="Merk" data-en="Brand">Merk</label><select class="select" id="ahi-brand"></select></div>
         <div class="filter-field"><label id="ahi-class-label" for="ahi-class">Klasifikasi</label><select class="select" id="ahi-class"></select></div>
         <div class="filter-field" id="ahi-relay-kind-field" hidden><label for="ahi-relay-kind" data-id="Jenis Relai" data-en="Relay Technology">Jenis Relai</label><select class="select" id="ahi-relay-kind"></select></div>
         <div class="filter-field"><label for="ahi-assessment" data-id="Kategori AHI" data-en="AHI assessment">Kategori AHI</label><select class="select" id="ahi-assessment"></select></div>
         <div class="filter-field"><label for="ahi-grade" data-id="Nilai AHI" data-en="AHI score">Nilai AHI</label><select class="select" id="ahi-grade"></select></div>
         <button class="btn reset-filter" id="ahi-reset" aria-label="Reset filter"><span data-icon="refresh"></span><span data-id="Reset" data-en="Reset">Reset</span></button>
-      </div>
+      </div></div>
       <p class="filter-note" id="ahi-filter-note"></p>
     </section>
     <section class="ahi-kpis" id="ahi-kpis" aria-label="Indikator AHI"></section>
@@ -586,8 +638,13 @@ table{font-size:11px}th,td{padding:8px 7px}
     </section>
     <section class="card panel ahi-brand-panel"><div class="panel-head"><div><h2><span data-icon="factory"></span> <span id="ahi-brand-title">Sebaran Merk Relai</span></h2><p id="ahi-brand-caption"></p></div><span class="scope-pill" id="ahi-brand-total">—</span></div><div id="ahi-brand-chart" class="ahi-inventory-donut"></div><details class="ahi-brand-details"><summary id="ahi-brand-summary">Lihat seluruh merk</summary><div class="ahi-table-wrap" id="ahi-brand-table"></div></details><p class="filter-note" id="ahi-brand-note"></p></section>
     </div>
-    <section class="card panel ahi-priority"><div class="panel-head"><div><h2><span data-icon="station"></span> <span data-id="GI dengan Poor dan Critical Terbanyak" data-en="Substations with the most Poor and Critical assets">GI dengan Poor dan Critical Terbanyak</span></h2><p data-id="Jumlah tiap kategori dan total" data-en="Category counts and totals">Jumlah tiap kategori dan total</p></div></div><div class="ahi-table-wrap" id="ahi-priority-table"></div></section>
+    <section class="card panel ahi-priority"><div class="panel-head"><div><h2><span data-icon="station"></span> <span data-id="GI dengan Poor dan Critical Terbanyak" data-en="Substations with the most Poor and Critical assets">GI dengan Poor dan Critical Terbanyak</span></h2><p id="ahi-priority-caption">Jumlah tiap kategori dan total</p></div></div><div class="ahi-table-wrap" id="ahi-priority-table"></div></section>
     <p class="filter-note ahi-footnote" id="ahi-footnote"></p>
+    <dialog class="ahi-gi-dialog" id="ahi-gi-dialog" aria-labelledby="ahi-gi-dialog-title">
+      <header class="ahi-gi-dialog-head"><div class="ahi-gi-dialog-symbol" data-icon="station"></div><div class="ahi-gi-dialog-heading"><h2 id="ahi-gi-dialog-title"></h2><p id="ahi-gi-dialog-caption"></p></div><button type="button" class="btn ahi-gi-x" id="ahi-gi-close" aria-label="Tutup">×</button></header>
+      <div class="ahi-gi-dialog-body" id="ahi-gi-dialog-body"></div>
+      <footer class="ahi-gi-dialog-foot"><button type="button" class="btn" id="ahi-gi-filter"><span data-id="Lihat GI di dashboard" data-en="Filter dashboard to GI">Lihat GI di dashboard</span></button><button type="button" class="btn primary" id="ahi-gi-done" data-id="Tutup" data-en="Close">Tutup</button></footer>
+    </dialog>
   </div>
   <footer class="footer"><span>HARPRO Intelligence · UIT JBB</span><span data-id="Pembaruan otomatis sesuai interval · Google Sheets read-only" data-en="Auto-refresh at the selected interval · Google Sheets read-only">Pembaruan otomatis sesuai interval · Google Sheets read-only</span></footer>
 </section>
@@ -970,7 +1027,7 @@ function renderPersonnel(){
 async function refreshPersonnel(){if(loading)return;loading=true;personAttempted=true;updateCountdown();$("refresh").disabled=true;try{personRecords=await readTab(CONFIG.personnelGid,CONFIG.personnelRange,parsePersonnel);personLastSync=new Date();personState="live"}catch(e){console.warn("Personnel sync:",e.message);personState=personLastSync?"stale":"reference"}finally{loading=false;scheduleNext();renderPersonnel();$("refresh").disabled=activePage==="ahi-panel";ensureActiveData();}}
 // Three read-only AHI sheets in the existing mirror/API workbook.
 const AHI_CONFIG={
- "ahi-relai":{sheet:"AHI RELAY",gid:"184270001",range:"A1:Z22000",classCols:["KLASIFIKASI"],className:["Klasifikasi","Classification"],scores:[14,15,16],causeCols:"T:V",label:["Relai","Relay"]},
+ "ahi-relai":{sheet:"AHI RELAY",gid:"184270001",range:"A1:AA22000",classCols:["KLASIFIKASI"],className:["Klasifikasi","Classification"],scores:[14,15,16],causeCols:"T:V",label:["Relai","Relay"]},
  "ahi-batere":{sheet:"AHI BATERAI",gid:"184270002",range:"A1:Z2000",classCols:["TEGVDCV"],className:["Tegangan DC","DC voltage"],scores:[13,14,15],causeCols:"S:U",label:["Batere","Battery"]},
  "ahi-rectifier":{sheet:"AHI RECTI",gid:"184270003",range:"A1:Z2000",classCols:["SUBASSETPEMILIKASETPERUNTUKAN"],className:["Peruntukan","Application"],scores:[12,13,14],causeCols:"R:T",label:["Rectifier","Rectifier"]}
 };
@@ -1003,28 +1060,45 @@ function relayModelGroups(rows,assessment){
 }
 const ASSESSMENTS=["Skor AHI (Ases)","AHI Desain","AHI Final"];
 const ASSESS_EN=["AHI Assessment","AHI Design","AHI Final"];
-const newAhiFilters=page=>({upt:"",ultg:"",gi:"",bay:"",brand:"",cls:page==="ahi-relai"?"@MAIN":"",assessment:2,grade:"",relayKind:""});
+const newAhiFilters=page=>({upt:"",ultg:"",gi:"",bay:"",brand:"",cls:page==="ahi-relai"?"@MAIN":"",assessment:2,grade:"",relayKind:"",fun:""});
 const AHI_STATES=Object.fromEntries(Object.keys(AHI_CONFIG).map(p=>[p,{records:null,state:"idle",lastSync:null,mode:"",f:newAhiFilters(p)}]));
 const ahNorm=v=>upper(v).replace(/[^A-Z0-9]/g,"");
 const ahValid=v=>{const t=clean(v);return t&&!/^(?:#.*|N\/?A|NULL|NONE|[-–—]+)$/i.test(t)?t:""};
 function scoreValue(v){const t=clean(v),m=t.match(/^([1-5])(?:[.,]0+|\s*[-–:]\s*.+)?$/s);return m?Number(m[1]):null}
+// Interpret four-digit years, formatted dates and Google Sheets/Excel serial dates.
+function operationYear(v){
+ const t=ahValid(v);if(!t)return "";
+ if(/^\d{4}(?:\.0+)?$/.test(t)){const n=Number(t);if(n>=1900&&n<=2100)return String(n)}
+ if(/^\d{5}(?:\.\d+)?$/.test(t)){const n=Number(t),y=new Date(Date.UTC(1899,11,30)+n*86400000).getUTCFullYear();if(y>=1900&&y<=2100)return String(y)}
+ const m=t.match(/\b(?:19\d{2}|20\d{2}|2100)\b/g);if(m&&new Set(m).size===1)return m[0];
+ return t;
+}
+const AHI_RELAY_TESTS=[
+ ["HASILUJIINDIVIDU","Hasil Uji Individu","Individual test"],
+ ["UJIFUNGSITRIPPING","Uji Fungsi - Tripping","Tripping function"],
+ ["UJIFUNGSINONTRIPPING","Uji Fungsi - Non Tripping","Non-tripping function"],
+ ["UJIFUNGSIPENDUKUNG","Uji Fungsi - Pendukung","Supporting function"],
+ ["PENGECEKANMETERING","Pengecekan Metering","Metering check"],
+ ["INSPEKSIVISUALFUNGSIUTAMA","Inspeksi Visual - Fungsi Utama","Visual inspection - main function"],
+ ["INSPEKSIVISUALFUNGSIPENDUKUNG","Inspeksi Visual - Fungsi Pendukung","Visual inspection - supporting function"]
+];
 function parseAhi(rows,page,mode="csv"){
  const cfg=AHI_CONFIG[page];if(!cfg)throw Error("Sheet AHI tidak dikonfigurasi.");
  const h=rows.findIndex(r=>ahNorm(r[0])==="UPT"&&ahNorm(r[1])==="ULTG"&&ahNorm(r[2])==="GI"&&["BAY","BAYUNIT"].includes(ahNorm(r[3])));
  if(h<0)throw Error("Header UPT/ULTG/GI/Bay tidak ditemukan.");
  const hs=rows[h].map(ahNorm),idx=(...v)=>hs.findIndex(x=>v.includes(x));
- const status=idx("STATUSOPERASI"),brand=idx("MERK","MEREK"),type=idx("TIPE","TYPE"),cls=idx(...cfg.classCols),fun=idx("FUNGSI","JENIS","SUBASSETPEMILIKASETPERUNTUKAN"),note=idx("KETERANGAN"),progress=idx("PROGRESUPTULTG"),relayKind=idx("JENISRELAY","JENISRELAI","TEKNOLOGIRELAI","TEKNOLOGIRELAY");
+ const status=idx("STATUSOPERASI"),brand=idx("MERK","MEREK"),type=idx("TIPE","TYPE"),cls=idx(...cfg.classCols),fun=idx("FUNGSI","JENIS","SUBASSETPEMILIKASETPERUNTUKAN"),note=idx("KETERANGAN"),noteLast=hs.lastIndexOf("KETERANGAN"),progress=idx("PROGRESUPTULTG"),year=idx("TAHUNOPERASI","TAHUNPASANG","TAHUNPEMASANGAN","TAHUN"),prognosis=idx("PROGNOSA","PROGNOSIS"),relayKind=idx("JENISRELAY","JENISRELAI","TEKNOLOGIRELAI","TEKNOLOGIRELAY");
  const scores=[idx("SKORAHI","SKORAHIASES","SKORAHIASESMEN","AHIASES"),idx("AHIDESAIN"),idx("AHIFINAL")].map((v,i)=>v<0&&mode==="gviz"&&!hs[cfg.scores[i]]?cfg.scores[i]:v);
- const causes=[idx("PENYEBABAHIASES","PENYEBABAHIASESMEN","PENYEBABSKORAHI"),idx("PENYEBABAHIDESAIN"),idx("PENYEBABAHIFINAL")],generic=idx("PENYEBABAHI");
+ const causes=[idx("PENYEBABAHIASES","PENYEBABAHIASESMEN","PENYEBABSKORAHI"),idx("PENYEBABAHIDESAIN"),idx("PENYEBABAHIFINAL")],generic=idx("PENYEBABAHI"),testCols=page==="ahi-relai"?AHI_RELAY_TESTS.map(x=>[idx(x[0]),x[1],x[2]]).filter(x=>x[0]>=0):[];
  if([status,brand,cls,...scores].some(x=>x<0))throw Error("Kolom status, merk, klasifikasi atau AHI tidak lengkap.");
  return rows.slice(h+1).filter(r=>upper(r[status])==="OPERASI"&&ahValid(r[0])&&ahValid(r[1])&&ahValid(r[2])).map(r=>{
   const upt=upper(r[0]).replace(/^UPT\s+/,""),ultg=upper(r[1]).replace(/^ULTG\s+/,""),gi=upper(r[2]),bay=upper(ahValid(r[3])),raw=scores.map(i=>clean(r[i])),cl=upper(ahValid(r[cls]));
-  return {upt,ultg,gi,bay,giKey:JSON.stringify([upt,ultg,gi]),bayKey:JSON.stringify([upt,ultg,gi,bay]),brand:upper(ahValid(r[brand])),type:ahValid(r[type]),relayKind:page==="ahi-relai"?relayTechValue(r[relayKind]):"",relayKindRaw:page==="ahi-relai"?ahValid(r[relayKind]):"",cls:cl,family:/^MPU(?:$|[\s_\/-])/.test(cl)?"MPU":/^BPU(?:$|[\s_\/-])/.test(cl)?"BPU":"",fun:ahValid(r[fun]),raw,scores:raw.map(scoreValue),causes:causes.map(i=>ahValid(r[i])),causeGeneric:ahValid(r[generic]),note:ahValid(r[note]),progress:ahValid(r[progress])};
+  return {upt,ultg,gi,bay,giKey:JSON.stringify([upt,ultg,gi]),bayKey:JSON.stringify([upt,ultg,gi,bay]),brand:upper(ahValid(r[brand])),type:ahValid(r[type]),year:operationYear(r[year]),relayKind:page==="ahi-relai"?relayTechValue(r[relayKind]):"",relayKindRaw:page==="ahi-relai"?ahValid(r[relayKind]):"",cls:cl,family:/^MPU(?:$|[\s_\/-])/.test(cl)?"MPU":/^BPU(?:$|[\s_\/-])/.test(cl)?"BPU":"",fun:ahValid(r[fun]),raw,scores:raw.map(scoreValue),causes:causes.map(i=>ahValid(r[i])),causeGeneric:ahValid(r[generic]),note:ahValid(r[note]),noteExtra:noteLast!==note?ahValid(r[noteLast]):"",progress:ahValid(r[progress]),prognosis:ahValid(r[prognosis]),tests:testCols.map(([i,id,en])=>({id,en,value:ahValid(r[i])})).filter(t=>t.value)};
  });
 }
 const sortedUnique=xs=>[...new Set(xs.filter(Boolean))].sort((a,b)=>a.localeCompare(b,"id",{numeric:true}));
 function matchClass(r,cls){return !cls||(cls==="@MAIN"?["MPU","BPU"].includes(r.family):cls==="@MPU"?r.family==="MPU":cls==="@BPU"?r.family==="BPU":r.cls===cls)}
-function ahiScope(rows,f,{skipGrade=false,skipBrand=false,skipClass=false}={}){return rows.filter(r=>(!f.upt||r.upt===f.upt)&&(!f.ultg||r.ultg===f.ultg)&&(!f.gi||r.giKey===f.gi)&&(!f.bay||r.bayKey===f.bay)&&(skipBrand||!f.brand||r.brand===f.brand)&&(skipClass||matchClass(r,f.cls))&&(!f.relayKind||r.relayKind===f.relayKind)&&(skipGrade||!f.grade||r.scores[f.assessment]===Number(f.grade)))}
+function ahiScope(rows,f,{skipGrade=false,skipBrand=false,skipClass=false}={}){return rows.filter(r=>(!f.upt||r.upt===f.upt)&&(!f.ultg||r.ultg===f.ultg)&&(!f.gi||r.giKey===f.gi)&&(!f.bay||r.bayKey===f.bay)&&(skipBrand||!f.brand||r.brand===f.brand)&&(skipClass||matchClass(r,f.cls))&&(!f.relayKind||r.relayKind===f.relayKind)&&(!f.fun||upper(r.fun)===f.fun)&&(skipGrade||!f.grade||r.scores[f.assessment]===Number(f.grade)))}
 function ahiCounts(rows,assessment){const c=[0,0,0,0,0];for(const r of rows){const v=r.scores[assessment];if(v>=1&&v<=5)c[v-1]++}return c}
 const sumAhi=xs=>xs.reduce((a,b)=>a+b,0);
 const asLabel=i=>I(ASSESSMENTS[i],ASSESS_EN[i]);
@@ -1046,6 +1120,9 @@ function syncAhiFilters(page,rows,f){
  const clOpts=sortedUnique(rows.map(r=>r.cls)).map(v=>[v,v]);if(page==="ahi-relai")clOpts.unshift(["@MAIN","MPU + BPU"],["@MPU","MPU (semua varian)"],["@BPU","BPU (semua varian)"]);
  f.cls=ahiOptions("ahi-class",clOpts,f.cls,all);$("ahi-class-label").textContent=I(...AHI_CONFIG[page].className);
  f.brand=ahiOptions("ahi-brand",sortedUnique(pool.filter(r=>matchClass(r,f.cls)).map(r=>r.brand)),f.brand,all+" "+I("Merk","Brands"));
+ const funLabel=page==="ahi-relai"?I("Fungsi","Function"):page==="ahi-batere"?I("Jenis Batere","Battery type"):I("Peruntukan","Application");
+ $("ahi-function-label").textContent=funLabel;
+ f.fun=ahiOptions("ahi-function",sortedUnique(pool.filter(r=>matchClass(r,f.cls)).map(r=>upper(r.fun))),f.fun,all+" "+funLabel);
  const isRelay=page==="ahi-relai";
  $("ahi-relay-kind-field").hidden=!isRelay;$("ahi-filter-row").classList.toggle("has-relay-kind",isRelay);
  if(isRelay){
@@ -1073,8 +1150,8 @@ function renderBayDetail(rows,f){
  const causeCell=r=>{const cause=r.causes[f.assessment],generic=r.causeGeneric;return cause?safeText(cause):generic?'<small class="ahi-score-raw">'+I("Penyebab umum","General cause")+'</small>'+safeText(generic):'<span class="ahi-cause-missing">'+I("Belum tersedia","Not yet available")+'</span>'};
  const notes=r=>r.note||r.progress?'<details class="ahi-note"><summary>'+I("Keterangan sumber","Source notes")+'</summary>'+(r.note?'<p>'+safeText(r.note)+'</p>':"")+(r.progress?'<p><b>Progres UPT/ULTG</b><br>'+safeText(r.progress)+'</p>':"")+'</details>':"";
  const isRelay=activePage==="ahi-relai";
- const h=[I("Merk / Tipe","Brand / Type"),I("Fungsi / Klasifikasi","Function / Class"),...(isRelay?[I("Jenis Relai","Relay Technology")]:[]),...ASSESSMENTS.map((_,i)=>asLabel(i)),I("Penyebab · ","Cause · ")+asLabel(f.assessment)];
- $("ahi-bay-table").innerHTML=rows.length?'<table><thead><tr>'+h.map((v,i)=>'<th class="'+(i>=2+Number(isRelay)&&i<=4+Number(isRelay)?"ahi-scorecell":i===5+Number(isRelay)?"cause-cell":"")+'">'+safeText(v)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr><td><b>'+safeText(r.brand||"—")+'</b><div>'+safeText(r.type||"—")+'</div>'+notes(r)+'</td><td>'+safeText([r.fun,r.cls].filter(Boolean).join(" · ")||"—")+'</td>'+(isRelay?'<td>'+safeText(relayTechName(r.relayKind))+(r.relayKindRaw?'<small class="ahi-score-raw">'+safeText(r.relayKindRaw)+'</small>':"")+'</td>':"")+[0,1,2].map(i=>'<td class="ahi-scorecell">'+scoreCell(r,i)+'</td>').join("")+'<td class="cause-cell">'+causeCell(r)+'</td></tr>').join("")+'</tbody></table>':emptyAhi();
+ const h=["No.",I("Merk / Tipe","Brand / Type"),I("Fungsi / Klasifikasi","Function / Class"),...(isRelay?[I("Jenis Relai","Relay Technology")]:[]),...ASSESSMENTS.map((_,i)=>asLabel(i)),I("Penyebab · ","Cause · ")+asLabel(f.assessment)];
+ $("ahi-bay-table").innerHTML=rows.length?'<table><thead><tr>'+h.map((v,i)=>'<th class="'+(i>=3+Number(isRelay)&&i<=5+Number(isRelay)?"ahi-scorecell":i===6+Number(isRelay)?"cause-cell":"")+'">'+safeText(v)+'</th>').join("")+'</tr></thead><tbody>'+rows.map((r,i)=>'<tr><td>'+fmt(i+1)+'</td><td><b>'+safeText(r.brand||"—")+'</b><div>'+safeText(r.type||"—")+'</div>'+notes(r)+'</td><td>'+safeText([r.fun,r.cls].filter(Boolean).join(" · ")||"—")+'</td>'+(isRelay?'<td>'+safeText(relayTechName(r.relayKind))+(r.relayKindRaw?'<small class="ahi-score-raw">'+safeText(r.relayKindRaw)+'</small>':"")+'</td>':"")+[0,1,2].map(i=>'<td class="ahi-scorecell">'+scoreCell(r,i)+'</td>').join("")+'<td class="cause-cell">'+causeCell(r)+'</td></tr>').join("")+'</tbody></table>':emptyAhi();
  $("ahi-cause-note").textContent=I("Penyebab diambil dari kolom khusus Penyebab AHI Ases, Penyebab AHI Desain atau Penyebab AHI Final. Keterangan sumber bukan otomatis penyebab skor. Nilai yang belum terisi ditandai —.","Causes come from dedicated assessment, design or final AHI cause columns. Source notes are not automatically treated as causes. Missing scores are shown as —.");
 }
 // Inventory donuts count operating assets, not only valid AHI records.
@@ -1111,10 +1188,10 @@ function renderRelayTech(page,rows,f){
  $("ahi-relay-tech-grid").innerHTML=inventoryDonut(parts.filter(x=>x.id!=="UNKNOWN").map(({id,r,tech})=>({value:id,label:relayTechName(id),count:r.length,color:tech.color})),{action:"relayKind",selected:f.relayKind,label:I("Komposisi jenis relai","Relay technology mix")});
  const typeGroups=$("ahi-relay-typegroups");
  const opened=new Set([...typeGroups.querySelectorAll("details[open]")].map(d=>d.dataset.tech));
- const headers=[I("Merk","Brand"),I("Tipe relai","Relay type"),I("Unit operasi","Operating units")];
+ const headers=["No.",I("Merk","Brand"),I("Tipe relai","Relay type"),I("Unit operasi","Operating units")];
  typeGroups.innerHTML=parts.filter(p=>p.r.length).map(({id,r,tech})=>{
   const types=relayModelGroups(r,f.assessment);
-  const table=ahiTable(headers,types.map(t=>[safeText(t.brand||I("Belum tercatat","Not recorded")),safeText(t.type||I("Belum tercatat","Not recorded")),fmt(t.count)]));
+  const table=ahiTable(headers,types.map((t,i)=>[fmt(i+1),safeText(t.brand||I("Belum tercatat","Not recorded")),safeText(t.type||I("Belum tercatat","Not recorded")),fmt(t.count)]));
   return '<details class="ahi-tech-types" data-tech="'+id+'" style="--tech-color:'+tech.color+'"'+(opened.has(id)?' open':'')+'><summary>'+safeText(relayTechName(id))+' · '+I("Rincian tipe","Model breakdown")+'<small>'+fmt(types.length)+' '+I("tipe","models")+'</small></summary><div class="ahi-table-wrap">'+table+'</div></details>';
  }).join("");
  $("ahi-relay-tech-note").textContent=I("Non-Numerik mencakup elektronik, elektrostatik, dan elektromekanis.","Non-Numerical includes electronic, static and electromechanical relays.")+(unknown?" "+fmt(unknown)+" "+I("relai belum teridentifikasi, tidak masuk donut.","unidentified relays excluded from the donut."):"");
@@ -1145,12 +1222,64 @@ function renderAhiCharts(page,s,rows){
  $("ahi-brand-note").textContent=rows.length>brandTotal?fmt(rows.length-brandTotal)+" "+I("aset belum memiliki merk, tidak masuk donut.","assets with missing brand excluded from the donut."):"";
  $("ahi-brand-summary").textContent=I("Lihat seluruh merk","View all brands")+" ("+ranked.length+")";
  const link=(action,value,label)=>'<button type="button" class="ahi-linkbtn" data-ahi-action="'+action+'" data-ahi-value="'+safeText(value)+'">'+safeText(label)+'</button>';
- $("ahi-brand-table").innerHTML=ahiTable([I("Merk","Brand"),I("Unit operasi","Operating units"),"%"],ranked.map(([v,a])=>[link("brand",v,v),fmt(a[0]),pctAhi(a[0],brandTotal)]));
+ $("ahi-brand-table").innerHTML=ahiTable(["No.",I("Merk","Brand"),I("Unit operasi","Operating units"),"%"],ranked.map(([v,a],i)=>[fmt(i+1),link("brand",v,v),fmt(a[0]),pctAhi(a[0],brandTotal)]));
  const priorities=new Map();for(const r of rows){const g=r.scores[f.assessment];if(g===4||g===5){const a=priorities.get(r.giKey)||{r,poor:0,critical:0};if(g===4)a.poor++;else a.critical++;priorities.set(r.giKey,a)}}
- const hot=[...priorities.values()].sort((a,b)=>(b.poor+b.critical)-(a.poor+a.critical)||b.critical-a.critical).slice(0,10);
- $("ahi-priority-table").innerHTML=ahiTable([I("Gardu Induk","Substation"),"UPT","ULTG","Poor (4)","Critical (5)","Total"],hot.map(a=>[link("gi",a.r.giKey,a.r.gi),safeText(a.r.upt),safeText(a.r.ultg),fmt(a.poor),fmt(a.critical),fmt(a.poor+a.critical)]));
+ const hot=[...priorities.values()].sort((a,b)=>(b.poor+b.critical)-(a.poor+a.critical)||b.critical-a.critical||a.r.gi.localeCompare(b.r.gi,"id"));
+ $("ahi-priority-caption").textContent=fmt(hot.length)+" GI · "+fmt(hot.reduce((n,a)=>n+a.poor+a.critical,0))+" "+I("aset Poor/Critical · Klik GI untuk rincian","Poor/Critical assets · Select GI for details");
+ $("ahi-priority-table").innerHTML=ahiTable(["No.",I("Gardu Induk","Substation"),"UPT","ULTG","Poor (4)","Critical (5)","Total"],hot.map((a,i)=>[fmt(i+1),link("gi-detail",a.r.giKey,a.r.gi),safeText(a.r.upt),safeText(a.r.ultg),fmt(a.poor),fmt(a.critical),fmt(a.poor+a.critical)]));
  $("ahi-footnote").textContent=I("Grafik AHI hanya menghitung skor 1–5 yang valid; data kosong, 0 dan error tidak dimasukkan. Sebaran merk menghitung aset berstatus operasi, termasuk yang belum memiliki skor AHI. Sumber: ","AHI charts count only valid scores 1–5; blank, zero and error values are excluded. Brand distribution counts operating assets, including unscored assets. Source: ")+AHI_CONFIG[page].sheet+".";
 }
+let priorityDetail=null;
+function priorityDetailRows(s,giKey){
+ return ahiScope(s.records||[],s.f).filter(r=>r.giKey===giKey&&[4,5].includes(r.scores[s.f.assessment])).sort((a,b)=>b.scores[s.f.assessment]-a.scores[s.f.assessment]||a.bay.localeCompare(b.bay,"id")||a.brand.localeCompare(b.brand,"id"));
+}
+function priorityReason(r,assessment){
+ const exact=r.causes[assessment];
+ const raw=r.raw[assessment]||"";
+ let reason=exact||r.causeGeneric||(/^[1-5]\s*[-–:]\s*.+/s.test(raw)?raw:"");
+ let label=exact?I("Penyebab "+asLabel(assessment),"Cause: "+asLabel(assessment)):r.causeGeneric?I("Penyebab umum (sumber)","General cause (source)"):reason?I("Keterangan nilai (sumber)","Score description (source)"):I("Penyebab "+asLabel(assessment),"Cause: "+asLabel(assessment));
+ const related=[];
+ // If Final has no explicit cause, surface evidence of an equal-scoring component,
+ // clearly attributing it to that component rather than asserting a Final cause.
+ let shown=-1;
+ if(!reason&&assessment===2){
+  const i=[0,1].find(j=>r.scores[j]===r.scores[2]&&(r.causes[j]||/^[1-5]\s*[-–:]\s*.+/s.test(r.raw[j]||"")));
+  if(i!==undefined){shown=i;reason=r.causes[i]||r.raw[i];label=I("Keterangan "+asLabel(i)+" (nilai "+r.scores[i]+")","Evidence: "+asLabel(i)+" (score "+r.scores[i]+")");related.push({label:I("Penyebab AHI Final","Final AHI cause"),value:I("Kolom khusus Final belum terisi; keterangan di atas berasal dari penilaian yang nilainya sama.","Dedicated Final cause not recorded; the evidence above comes from an assessment with the same score.")})}
+ }
+ if(assessment!==0&&shown!==0&&r.causes[0])related.push({label:I("Penyebab AHI Ases (sumber)","Assessment cause (source)"),value:r.causes[0]});
+ if(assessment!==1&&shown!==1&&r.causes[1])related.push({label:I("Penyebab AHI Desain (sumber)","Design cause (source)"),value:r.causes[1]});
+ if(assessment!==1&&shown!==1&&!r.causes[1]&&/^[1-5]\s*[-–:]\s*.+/s.test(r.raw[1]||""))related.push({label:I("Keterangan AHI Desain (sumber)","Design score description (source)"),value:r.raw[1]});
+ return {label,value:reason,related};
+}
+function renderPriorityDetail(){
+ if(!priorityDetail)return;
+ const {page,giKey}=priorityDetail,s=AHI_STATES[page];if(!s||!s.records)return;
+ const rows=priorityDetailRows(s,giKey),assessment=s.f.assessment;
+ let location=[];try{location=JSON.parse(giKey)}catch{}
+ $("ahi-gi-dialog-title").textContent=location[2]||I("Rincian GI","GI detail");
+ $("ahi-gi-dialog-caption").textContent="UPT "+(location[0]||"—")+" · ULTG "+(location[1]||"—")+" · "+asLabel(assessment)+" · "+fmt(rows.length)+" "+I("aset prioritas","priority assets");
+ const dash=I("Belum tercatat","Not recorded");
+ const field=(name,value)=>'<div class="ahi-gi-field"><span>'+safeText(name)+'</span><strong>'+safeText(value||dash)+'</strong></div>';
+ const chip=(i,r)=>{const g=GRADES[r.scores[i]-1];return '<span class="ahi-gi-score">'+safeText(asLabel(i))+' '+(g?'<b class="ahi-score-badge" style="'+scoreStyle(g)+'">'+g.n+' · '+g.name+'</b>':'<b>—</b>')+'</span>'};
+ const note=(label,value)=>value?'<div class="ahi-gi-source-line"><b>'+safeText(label)+'</b><p>'+safeText(value)+'</p></div>':"";
+ $("ahi-gi-dialog-body").innerHTML=rows.map((r,i)=>{
+  const g=GRADES[r.scores[assessment]-1],reason=priorityReason(r,assessment);
+  const hasSource=r.note||r.noteExtra||r.progress||r.prognosis;
+  const tests=(r.tests||[]).map(t=>{const level=scoreValue(t.value);return '<div class="ahi-gi-test'+(level>=4?" warning":"")+'"><span>'+safeText(I(t.id,t.en))+'</span><b>'+safeText(t.value)+'</b></div>'}).join("");
+  const funLabel=page==="ahi-relai"?I("Fungsi","Function"):page==="ahi-batere"?I("Jenis Batere","Battery type"):I("Peruntukan","Application");
+  return '<article class="ahi-gi-asset"><div class="ahi-gi-asset-top"><b>'+fmt(i+1)+'. '+safeText(r.bay||dash)+'</b><span class="ahi-score-badge" style="'+scoreStyle(g)+'">AHI '+g.n+' · '+g.name+'</span></div><div class="ahi-gi-facts">'+field(I("Merk","Brand"),r.brand)+field(I("Tipe","Model"),r.type)+field(I("Tahun Operasi","Operating year"),r.year)+field(funLabel,r.fun)+field(I("Klasifikasi","Classification"),r.cls)+(page==="ahi-relai"?field(I("Jenis Relai","Relay technology"),r.relayKindRaw||relayTechName(r.relayKind)):"")+'</div><div class="ahi-gi-scores">'+[0,1,2].map(j=>chip(j,r)).join("")+'</div><div class="ahi-gi-reason"><b>'+safeText(reason.label)+'</b><p>'+safeText(reason.value||I("Belum tersedia pada kolom khusus.","Not available in the dedicated source column."))+'</p>'+reason.related.map(x=>note(x.label,x.value)).join("")+'</div>'+(tests?'<details class="ahi-gi-evidence"><summary>'+I("Rincian hasil uji dan inspeksi","Test and inspection details")+'</summary><div class="ahi-gi-tests">'+tests+'</div></details>':"")+(hasSource?'<details class="ahi-gi-evidence"><summary>'+I("Keterangan dan progres sumber","Source notes and progress")+'</summary>'+note(I("Keterangan","Notes"),r.note)+note(I("Keterangan tambahan","Additional notes"),r.noteExtra)+note(I("Prognosa","Prognosis"),r.prognosis)+note("Progres UPT / ULTG",r.progress)+'</details>':"")+'</article>';
+ }).join("")||'<div class="ahi-empty-small">'+I("Tidak ada lagi aset Poor/Critical sesuai filter.","No remaining Poor/Critical assets match the filters.")+'</div>';
+}
+function openPriorityDetail(giKey){
+ const s=AHI_STATES[activePage];if(!s||!s.records||!priorityDetailRows(s,giKey).length)return;
+ priorityDetail={page:activePage,giKey};renderPriorityDetail();const d=$("ahi-gi-dialog");if(!d.open){if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","")}
+}
+function closePriorityDetail(){
+ const d=$("ahi-gi-dialog");priorityDetail=null;if(d.open&&typeof d.close==="function")d.close();else d.removeAttribute("open");
+}
+$("ahi-gi-close").onclick=closePriorityDetail;$("ahi-gi-done").onclick=closePriorityDetail;
+$("ahi-gi-dialog").onclose=()=>{priorityDetail=null};
+$("ahi-gi-filter").onclick=()=>{const key=priorityDetail?.giKey;if(key){closePriorityDetail();changeAhiFilter("gi",key)}};
 function renderAhi(){
  const p=PERSON_MENU[activePage];if(!p||!isAhi())return;
  $("ahi-title").textContent=I(p[0],p[1]);$("ahi-icon").innerHTML=icon(p[2]);const s=AHI_STATES[activePage],cfg=AHI_CONFIG[activePage];
@@ -1166,7 +1295,7 @@ function renderAhi(){
  $("ahi-loading-desc").textContent=s.state==="error"?I("Tidak ada data demo. Tekan Segarkan setelah akses tersedia.","No demo data. Click Refresh when access is available."):I("Mengambil data langsung dari Google Sheets API.","Retrieving data directly from Google Sheets API.");
  $("ahi-source").href="https://docs.google.com/spreadsheets/d/"+CONFIG.spreadsheetId+"/edit#gid="+cfg.gid;$("ahi-source").textContent=cfg.sheet;
  if(s.records===null)return;
- syncAhiFilters(activePage,s.records,s.f);renderAhiCharts(activePage,s,ahiScope(s.records,s.f));
+ syncAhiFilters(activePage,s.records,s.f);renderAhiCharts(activePage,s,ahiScope(s.records,s.f));if(priorityDetail?.page===activePage)renderPriorityDetail();
 }
 async function refreshAhi(page=activePage){
  const s=AHI_STATES[page],cfg=AHI_CONFIG[page];if(!s||loading)return;
@@ -1180,14 +1309,14 @@ function changeAhiFilter(k,v){
  if(k==="upt"){f.upt=v;f.ultg=f.gi=f.bay=""}else if(k==="ultg"){f.ultg=v;f.gi=f.bay=""}else if(k==="gi"){f.gi=v;f.bay="";if(v){[f.upt,f.ultg]=JSON.parse(v)}}else if(k==="assessment"){f.assessment=Number(v)}else f[k]=v;
  renderAhi();
 }
-for(const [id,k] of [["ahi-upt","upt"],["ahi-ultg","ultg"],["ahi-gi","gi"],["ahi-bay","bay"],["ahi-brand","brand"],["ahi-class","cls"],["ahi-relay-kind","relayKind"],["ahi-assessment","assessment"],["ahi-grade","grade"]])$(id).onchange=e=>changeAhiFilter(k,e.target.value);
+for(const [id,k] of [["ahi-upt","upt"],["ahi-ultg","ultg"],["ahi-gi","gi"],["ahi-bay","bay"],["ahi-function","fun"],["ahi-brand","brand"],["ahi-class","cls"],["ahi-relay-kind","relayKind"],["ahi-assessment","assessment"],["ahi-grade","grade"]])$(id).onchange=e=>changeAhiFilter(k,e.target.value);
 $("ahi-reset").onclick=()=>{if(AHI_STATES[activePage]){AHI_STATES[activePage].f=newAhiFilters(activePage);renderAhi()}};
-$("ahi-data").onclick=e=>{const b=e.target.closest?.("[data-ahi-action]");if(!b)return;const k=b.dataset.ahiAction,v=b.dataset.ahiValue;const f=AHI_STATES[activePage]?.f;if(f)changeAhiFilter(k,f[k]===v?"":v)};
+$("ahi-data").onclick=e=>{const b=e.target.closest?.("[data-ahi-action]");if(!b)return;const k=b.dataset.ahiAction,v=b.dataset.ahiValue;if(k==="gi-detail"){openPriorityDetail(v);return}const f=AHI_STATES[activePage]?.f;if(f)changeAhiFilter(k,f[k]===v?"":v)};
 function openNavGroup(group,toggle=false){for(const g of ["profile","ahi"]){const b=$("nav-parent-"+g),n=$("nav-group-"+g);const open=g===group&&(!toggle||b.getAttribute("aria-expanded")!=="true");b.setAttribute("aria-expanded",String(open));n.hidden=!open}}
 $("nav-parent-profile").onclick=()=>openNavGroup("profile",true);$("nav-parent-ahi").onclick=()=>openNavGroup("ahi",true);
 
 function pageTo(page,{initial=false}={}){
- if(!PERSON_MENU[page])page="assets";activePage=page;
+ if(!PERSON_MENU[page])page="assets";if(priorityDetail&&page!==activePage)closePriorityDetail();activePage=page;
  $("page-assets").hidden=page!=="assets";$("page-personil").hidden=page!=="personil";$("page-ahi").hidden=!isAhi();
  for(const [k,p] of Object.entries(PERSON_MENU)){const button=$(p[3]);if(k===page)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current")}
  $("sidebar").classList.remove("open");document.title="HARPRO Intelligence | "+I(PERSON_MENU[page][0],PERSON_MENU[page][1]);
