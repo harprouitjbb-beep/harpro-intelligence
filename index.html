@@ -384,6 +384,104 @@ body.dark{--bg:#122635;--card:#1b3545;--ink:#e6f3f8;--muted:#a6c2d1;--line:#3550
 .ahi-relay-tech-panel .filter-note{margin-top:8px;font-size:10px;line-height:1.4}
 @media(max-width:1000px){.ahi-overview{grid-template-columns:1fr 1fr}.ahi-donut-wrap{grid-template-columns:minmax(74px,.75fr) minmax(0,1fr)}.ahi-ring{max-width:112px}.ahi-legend{grid-template-columns:1fr}.ahi-tech-typegroups{grid-template-columns:1fr}}
 @media(max-width:740px){.ahi-overview{grid-template-columns:1fr}.ahi-relay-tech-grid{grid-template-columns:1fr}.ahi-chart-large{--ahi-plot-height:144px}.ahi-tech-card{--ahi-plot-height:105px}.ahi-donut-wrap{grid-template-columns:minmax(100px,1fr) 1fr}.ahi-ring{max-width:140px}.ahi-vertical{--bar-depth:4px}}
+
+/* V11 — compact typography and a shared two-column inventory row */
+body{font-size:12px}
+.shell{grid-template-columns:196px minmax(0,1fr)}
+.sidebar{padding:19px 10px}
+.sidebar-logos{min-height:48px;margin:0 0 22px}
+.sidebar-logos .brand-lockup{max-height:55px}
+.sidebar .nav-group{font-size:11px;gap:6px;padding:9px 7px;margin:3px 0}
+.sidebar .nav-group .icon{width:16px;height:16px}
+.sidebar nav.nav-submenu{margin:0 0 7px 10px;padding-left:5px;gap:2px}
+.sidebar nav.nav-submenu .nav-btn{font-size:10.5px;gap:7px;min-height:33px;padding:7px 7px;border-radius:7px}
+.sidebar nav.nav-submenu .nav-btn .icon{width:15px;height:15px}
+.side-foot{font-size:10px;padding:12px 5px 4px;gap:7px}
+.side-foot small{font-size:9px;margin-top:3px}.side-foot .icon{width:20px;height:20px}
+.topbar{min-height:61px;padding:8px 20px;gap:12px}
+.header-title{font-size:11px;font-weight:750}
+.top-actions{gap:6px}
+.btn,.select{font-size:11px;min-height:32px;padding:6px 9px}
+.btn .icon{width:15px;height:15px}
+.auto-control{padding:4px 7px;min-width:156px}
+.auto-label,.auto-countdown{font-size:9px}
+.workspace{padding:18px 20px 15px}
+.intro{margin-bottom:15px;gap:12px}
+.intro h1{font-size:clamp(23px,2.1vw,29px);letter-spacing:-.65px;margin-bottom:3px}
+.intro p{font-size:11px}
+.status{padding:7px 10px;font-size:10px;gap:6px}
+.status strong{font-size:10px}.status small{font-size:9px}
+.panel,.subpanel{padding:12px 14px}
+.panel-head{gap:8px;margin-bottom:9px}
+.panel-head h2,.ahi-overview .panel-head h2,.ahi-unit-panel .panel-head h2,.ahi-brand-panel .panel-head h2,.ahi-relay-tech-panel .panel-head h2{font-size:14px;letter-spacing:-.1px}
+.panel-head p,.ahi-overview .panel-head p,.ahi-unit-panel .panel-head p,.ahi-brand-panel .panel-head p,.ahi-relay-tech-panel .panel-head p{font-size:10px}
+.scope-pill{font-size:10px;padding:4px 8px}
+.filter-panel{padding:10px 12px 8px;margin-bottom:10px}
+.filter-top,.ahi-filter-panel .filter-top{margin-bottom:7px}
+.filter-heading{font-size:12px}
+.filter-field label{font-size:10px;margin-bottom:4px}
+.filter-field .select,.ahi-filter-row .select{font-size:10px;min-height:31px;height:31px}
+.ahi-filter-row .btn{min-height:31px}
+.filter-note{font-size:10px}
+.kpis,.ahi-kpis{gap:9px;margin-bottom:11px}
+.kpi{min-height:91px;padding:12px 10px;gap:9px}
+.kpi .label{font-size:11px;margin-bottom:4px}
+.kpi .value{font-size:clamp(20px,1.85vw,27px)}
+.kpi .sub{font-size:10px;margin-top:5px}
+.kpi .iconbox{width:35px;height:35px}
+.kpi .iconbox .icon{width:20px;height:20px}
+.ahi-kpi{min-height:90px;padding:9px 10px}
+.ahi-kpi-top{font-size:10px;min-height:27px;gap:6px}
+.ahi-kpi .ahi-icon-box{width:25px;height:25px;flex:0 0 25px;border-radius:6px}
+.ahi-kpi .ahi-icon-box .icon{width:15px;height:15px}
+.ahi-kpi-value{font-size:clamp(20px,1.85vw,26px);margin:7px 0 4px}
+.ahi-kpi-sub{font-size:9px}
+.ahi-overview .panel,.ahi-unit-panel,.ahi-brand-panel,.ahi-relay-tech-panel{padding:12px 14px}
+.ahi-chart-large{--ahi-plot-height:135px}
+.ahi-facet{--ahi-plot-height:95px}
+.ahi-facet-head{font-size:11px}.ahi-facet-head b{font-size:13px}
+.ahi-vnum,.ahi-facet .ahi-vnum{font-size:10px}
+.ahi-vlabel,.ahi-vlabel small{font-size:9px}
+.ahi-donut-wrap{min-height:135px}
+.ahi-ring{max-width:135px}
+.ahi-ring-hole strong{font-size:clamp(15px,1.6vw,22px)}
+.ahi-legend-btn{font-size:10px}
+.ahi-table-wrap th,.ahi-table-wrap td{font-size:11px;padding:7px 8px}
+table{font-size:11px}th,td{padding:8px 7px}
+.donut-center strong{font-size:clamp(20px,2vw,31px)}
+.donut-legend-row{font-size:11px;padding:7px 4px}
+.donut-legend-row strong{font-size:11px}
+.person-name{font-size:12px}.person-role{font-size:10px}.person-report{font-size:9px}
+.org-list>.org-node>.person-card .person-name{font-size:13px}
+.ahi-inventory-charts{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:10px;align-items:stretch}
+.ahi-inventory-charts.is-relay{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+.ahi-inventory-charts>.panel{margin:0;min-width:0}
+.ahi-inventory-donut{display:grid;grid-template-columns:minmax(106px,.82fr) minmax(0,1.45fr);gap:13px;align-items:center;min-height:154px;padding:4px 0}
+.inventory-ring{position:relative;aspect-ratio:1;width:min(100%,144px);margin:auto;border-radius:50%;box-shadow:0 4px 9px #0b2f4420,inset 0 0 0 1px #ffffff22}
+.inventory-ring-center{position:absolute;inset:24%;border-radius:50%;background:var(--card);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:3px;text-align:center;box-shadow:inset 0 2px 4px #0000000e}
+.inventory-ring-center strong{font-size:clamp(16px,1.55vw,24px);font-weight:800;line-height:1.12;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.inventory-ring-center small,.inventory-ring-center span{font-size:9px;color:var(--muted);line-height:1.15}
+.inventory-legend{display:grid;gap:3px;min-width:0}
+.inventory-legend-row{display:grid;grid-template-columns:9px minmax(0,1fr) auto 43px;gap:6px;align-items:center;min-width:0;text-align:left;width:100%;color:var(--ink);padding:6px 3px;font-size:11px;border:0;border-bottom:1px solid var(--line);background:transparent;line-height:1.25}
+.inventory-legend-row:last-child{border-bottom:0}
+.inventory-legend-row.clickable:hover,.inventory-legend-row[aria-pressed="true"]{background:var(--soft);border-radius:5px}
+.inventory-swatch{width:9px;height:9px;border-radius:3px}
+.inventory-label{min-width:0;overflow-wrap:anywhere;font-weight:650}
+.inventory-legend-row b{text-align:right;font-weight:760;white-space:nowrap;font-variant-numeric:tabular-nums}
+.inventory-legend-row small{font-size:10px;color:var(--muted);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.inventory-no-data{font-size:11px;color:var(--muted)}
+.ahi-tech-typegroups{grid-template-columns:minmax(0,1fr);margin-top:6px;gap:5px}
+.ahi-tech-types summary{font-size:10px;padding:6px 8px;gap:5px}
+.ahi-tech-types summary small{font-size:9px}
+.ahi-tech-types[open]{grid-column:auto}
+.ahi-brand-details{margin-top:6px}
+.ahi-brand-details summary{font-size:10px}
+.ahi-inventory-charts .filter-note{margin:6px 0 0;font-size:9.5px}
+.ahi-inventory-charts .filter-note:empty{display:none}
+@media(max-width:1240px){.shell{grid-template-columns:182px minmax(0,1fr)}.workspace{padding:16px 15px}.topbar{padding:7px 15px}.ahi-inventory-donut{grid-template-columns:minmax(96px,.75fr) minmax(0,1.5fr);gap:8px}.inventory-legend-row{gap:4px;font-size:10px;grid-template-columns:8px minmax(0,1fr) auto 36px}.inventory-legend-row small{font-size:9px}.inventory-ring{width:min(100%,128px)}}
+@media(max-width:1000px){.ahi-inventory-charts.is-relay{grid-template-columns:minmax(0,1fr)}.ahi-inventory-donut{grid-template-columns:minmax(112px,.8fr) minmax(0,1.25fr);gap:13px}.inventory-ring{width:min(100%,145px)}}
+@media(max-width:740px){.shell{display:block}.sidebar{width:196px;padding:17px 10px}.workspace{padding:13px 10px}.topbar{padding:7px 10px}.intro h1{font-size:23px}.ahi-kpi-value{font-size:22px}.ahi-inventory-donut{min-height:135px;grid-template-columns:minmax(95px,.75fr) minmax(0,1.25fr);gap:8px}.inventory-ring{width:min(100%,126px)}.inventory-legend-row{font-size:10px;padding:6px 2px}.inventory-ring-center strong{font-size:17px}}
+@media(max-width:380px){.ahi-inventory-donut{grid-template-columns:1fr;gap:7px}.inventory-legend-row{font-size:11px}.inventory-ring{width:126px}}
 </style>
 </head>
 <body>
@@ -479,13 +577,15 @@ body.dark{--bg:#122635;--card:#1b3545;--ink:#e6f3f8;--muted:#a6c2d1;--line:#3550
       <article class="card panel"><div class="panel-head"><div><h2><span data-icon="pie"></span> <span id="ahi-donut-title">Distribusi AHI Final</span></h2><p data-id="Jumlah dan persentase AHI 1–5" data-en="Counts and percentages of AHI 1–5">Jumlah dan persentase AHI 1–5</p></div></div><div class="ahi-donut-wrap"><div class="ahi-ring" id="ahi-ring" role="img" aria-label="Distribusi AHI"><div class="ahi-ring-hole"><strong id="ahi-ring-count">—</strong><small>AHI 1–5</small></div></div><div class="ahi-legend" id="ahi-legend"></div></div></article>
     </section>
     <section class="card panel ahi-unit-panel"><div class="panel-head"><div><h2><span data-icon="bars"></span> <span id="ahi-unit-title">AHI Final per UPT</span></h2><p id="ahi-unit-caption"></p></div></div><div class="ahi-facets" id="ahi-facets"></div></section>
+    <div class="ahi-inventory-charts" id="ahi-inventory-charts">
     <section class="card panel ahi-relay-tech-panel" id="ahi-relay-tech-panel" hidden>
       <div class="panel-head"><div><h2><span data-icon="relay"></span> <span data-id="Komposisi Jenis Relai" data-en="Relay Technology Mix">Komposisi Jenis Relai</span></h2><p id="ahi-relay-tech-caption"></p></div><span class="scope-pill" id="ahi-relay-tech-total">—</span></div>
-      <div class="ahi-relay-tech-grid" id="ahi-relay-tech-grid"></div>
+      <div class="ahi-inventory-donut" id="ahi-relay-tech-grid"></div>
       <div class="ahi-tech-typegroups" id="ahi-relay-typegroups"></div>
       <p class="filter-note" id="ahi-relay-tech-note"></p>
     </section>
-    <section class="card panel ahi-brand-panel"><div class="panel-head"><div><h2><span data-icon="factory"></span> <span id="ahi-brand-title">Sebaran Merk Relai</span></h2><p id="ahi-brand-caption"></p></div></div><div id="ahi-brand-chart" class="ahi-brand-chart"></div><details class="ahi-brand-details"><summary id="ahi-brand-summary">Lihat seluruh merk</summary><div class="ahi-table-wrap" id="ahi-brand-table"></div></details></section>
+    <section class="card panel ahi-brand-panel"><div class="panel-head"><div><h2><span data-icon="factory"></span> <span id="ahi-brand-title">Sebaran Merk Relai</span></h2><p id="ahi-brand-caption"></p></div><span class="scope-pill" id="ahi-brand-total">—</span></div><div id="ahi-brand-chart" class="ahi-inventory-donut"></div><details class="ahi-brand-details"><summary id="ahi-brand-summary">Lihat seluruh merk</summary><div class="ahi-table-wrap" id="ahi-brand-table"></div></details><p class="filter-note" id="ahi-brand-note"></p></section>
+    </div>
     <section class="card panel ahi-priority"><div class="panel-head"><div><h2><span data-icon="station"></span> <span data-id="GI dengan Poor dan Critical Terbanyak" data-en="Substations with the most Poor and Critical assets">GI dengan Poor dan Critical Terbanyak</span></h2><p data-id="Jumlah tiap kategori dan total" data-en="Category counts and totals">Jumlah tiap kategori dan total</p></div></div><div class="ahi-table-wrap" id="ahi-priority-table"></div></section>
     <p class="filter-note ahi-footnote" id="ahi-footnote"></p>
   </div>
@@ -877,7 +977,7 @@ const AHI_CONFIG={
 const GRADES=[{n:1,name:"Very Good",color:"#38a5b5",ink:"#102d39",icon:"check"},{n:2,name:"Good",color:"#ffff00",ink:"#363600",icon:"check"},{n:3,name:"Fair",color:"#ffc000",ink:"#442e00",icon:"gauge"},{n:4,name:"Poor",color:"#ed0000",ink:"#fff",icon:"alert"},{n:5,name:"Critical",color:"#151515",ink:"#fff",icon:"cross"}];
 const RELAY_TECH=[
  {id:"NUMERIK",idLabel:"Numerik",enLabel:"Numerical",color:"#087eaa",icon:"relay"},
- {id:"ELEKTRONIK",idLabel:"Elektronik / Non-Numerik",enLabel:"Electronic / Non-Numerical",color:"#159b98",icon:"bolt"}
+ {id:"ELEKTRONIK",idLabel:"Non-Numerik",enLabel:"Non-Numerical",color:"#159b98",icon:"bolt"}
 ];
 const RELAY_TECH_UNKNOWN={id:"UNKNOWN",idLabel:"Belum teridentifikasi",enLabel:"Unidentified",color:"#64748b",icon:"relay"};
 // Management grouping: numerical vs confirmed non-numerical; ambiguous or missing data remains unidentified.
@@ -977,26 +1077,47 @@ function renderBayDetail(rows,f){
  $("ahi-bay-table").innerHTML=rows.length?'<table><thead><tr>'+h.map((v,i)=>'<th class="'+(i>=2+Number(isRelay)&&i<=4+Number(isRelay)?"ahi-scorecell":i===5+Number(isRelay)?"cause-cell":"")+'">'+safeText(v)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(r=>'<tr><td><b>'+safeText(r.brand||"—")+'</b><div>'+safeText(r.type||"—")+'</div>'+notes(r)+'</td><td>'+safeText([r.fun,r.cls].filter(Boolean).join(" · ")||"—")+'</td>'+(isRelay?'<td>'+safeText(relayTechName(r.relayKind))+(r.relayKindRaw?'<small class="ahi-score-raw">'+safeText(r.relayKindRaw)+'</small>':"")+'</td>':"")+[0,1,2].map(i=>'<td class="ahi-scorecell">'+scoreCell(r,i)+'</td>').join("")+'<td class="cause-cell">'+causeCell(r)+'</td></tr>').join("")+'</tbody></table>':emptyAhi();
  $("ahi-cause-note").textContent=I("Penyebab diambil dari kolom khusus Penyebab AHI Ases, Penyebab AHI Desain atau Penyebab AHI Final. Keterangan sumber bukan otomatis penyebab skor. Nilai yang belum terisi ditandai —.","Causes come from dedicated assessment, design or final AHI cause columns. Source notes are not automatically treated as causes. Missing scores are shown as —.");
 }
+// Inventory donuts count operating assets, not only valid AHI records.
+const BRAND_PALETTE=["#087eaa","#159b98","#f3a43b","#6658b7","#d65362","#559a60"];
+function inventoryDonut(items,{action="",selected="",label=""}={}){
+ const total=items.reduce((a,x)=>a+x.count,0);
+ let end=0;
+ const segments=items.filter(x=>x.count>0).map(x=>{
+  const start=end;end+=x.count/total*100;return x.color+" "+start+"% "+end+"%";
+ });
+ const bg=total?"conic-gradient("+segments.join(",")+")":"var(--line)";
+ const aria=items.map(x=>x.label+": "+fmt(x.count)+" ("+pctAhi(x.count,total)+")").join(", ");
+ const ring='<div class="inventory-ring" role="img" aria-label="'+safeText(label+": "+aria)+'" style="background:'+bg+'"><div class="inventory-ring-center"><small>'+I("Total","Total")+'</small><strong>'+fmt(total)+'</strong><span>'+I("unit","units")+'</span></div></div>';
+ const legend=items.map(x=>{
+  const interactive=action&&x.value!==null&&x.value!==undefined;
+  const tag=interactive?"button":"div";
+  return '<'+tag+' class="inventory-legend-row'+(interactive?" clickable":"")+'"'+(interactive?' type="button" data-ahi-action="'+action+'" data-ahi-value="'+safeText(x.value)+'" aria-pressed="'+(selected===x.value)+'"':'')+'><span class="inventory-swatch" style="background:'+x.color+'"></span><span class="inventory-label" title="'+safeText(x.label)+'">'+safeText(x.label)+'</span><b>'+fmt(x.count)+'</b><small>'+pctAhi(x.count,total)+'</small></'+tag+'>';
+ }).join("");
+ return ring+'<div class="inventory-legend">'+(legend||'<span class="inventory-no-data">'+I("Tidak ada data teridentifikasi","No identified data")+'</span>')+'</div>';
+}
+function inventoryBrandTop(ranked,limit=6){
+ const top=ranked.slice(0,limit).map(([v,a],i)=>({value:v,label:v,count:a[0],color:BRAND_PALETTE[i%BRAND_PALETTE.length]}));
+ if(ranked.length>limit){const rest=ranked.slice(limit);top.push({value:null,label:I("Lainnya","Others")+" ("+rest.length+")",count:rest.reduce((a,x)=>a+x[1][0],0),color:"#94a3b8"})}
+ return top;
+}
 function renderRelayTech(page,rows,f){
- const panel=$("ahi-relay-tech-panel");panel.hidden=page!=="ahi-relai";if(panel.hidden)return;
+ const panel=$("ahi-relay-tech-panel");panel.hidden=page!=="ahi-relai";$("ahi-inventory-charts").classList.toggle("is-relay",!panel.hidden);if(panel.hidden)return;
  const groups=new Map(RELAY_TECH.map(x=>[x.id,[]]));
  for(const r of rows){const id=RELAY_TECH.some(x=>x.id===r.relayKind)?r.relayKind:"UNKNOWN";if(!groups.has(id))groups.set(id,[]);groups.get(id).push(r)}
- const unknown=groups.get("UNKNOWN")?.length||0,total=rows.length,known=total-unknown;
- const parts=[...groups].map(([id,r])=>({id,r,c:ahiCounts(r,f.assessment),tech:relayTechInfo(id)}));
- const chartParts=parts.filter(x=>x.id!=="UNKNOWN");
- const max=axisMax(Math.max(0,...chartParts.flatMap(x=>x.c)));
- $("ahi-relay-tech-caption").textContent=I("Komposisi relai dan "+asLabel(f.assessment)+". Klik jenis untuk memfilter.","Relay technology mix and "+asLabel(f.assessment)+". Select a type to filter.");
- $("ahi-relay-tech-total").textContent=fmt(known)+" "+I("relai teridentifikasi","identified relays");
- $("ahi-relay-tech-grid").innerHTML=chartParts.map(({id,r,c,tech})=>'<article class="ahi-tech-card'+(f.relayKind===id?" selected":"")+'" style="--tech-color:'+tech.color+'"><button class="ahi-tech-head" data-ahi-action="relayKind" data-ahi-value="'+safeText(id)+'" aria-pressed="'+(f.relayKind===id)+'"><span class="ahi-tech-ic">'+icon(tech.icon)+'</span><span class="ahi-tech-name">'+safeText(relayTechName(id))+'</span><span class="ahi-tech-num">'+fmt(r.length)+'<small>'+pctAhi(r.length,known)+'</small></span></button><div class="ahi-tech-sub">'+safeText(asLabel(f.assessment))+' · '+fmt(sumAhi(c))+' '+I("nilai valid","valid scores")+'</div>'+verticalAhi(gradeItems(c,true),max,{axis:false})+'</article>').join("");
+ const unknown=groups.get("UNKNOWN")?.length||0,known=rows.length-unknown;
+ const parts=[...groups].map(([id,r])=>({id,r,tech:relayTechInfo(id)}));
+ $("ahi-relay-tech-caption").textContent=I("Jumlah relai operasi menurut teknologi","Operating relays by technology");
+ $("ahi-relay-tech-total").textContent=fmt(known)+" "+I("unit","units");
+ $("ahi-relay-tech-grid").innerHTML=inventoryDonut(parts.filter(x=>x.id!=="UNKNOWN").map(({id,r,tech})=>({value:id,label:relayTechName(id),count:r.length,color:tech.color})),{action:"relayKind",selected:f.relayKind,label:I("Komposisi jenis relai","Relay technology mix")});
  const typeGroups=$("ahi-relay-typegroups");
  const opened=new Set([...typeGroups.querySelectorAll("details[open]")].map(d=>d.dataset.tech));
- const headers=[I("Merk","Brand"),I("Tipe relai","Relay type"),I("Unit operasi","Operating units"),...GRADES.map(g=>"AHI "+g.n)];
+ const headers=[I("Merk","Brand"),I("Tipe relai","Relay type"),I("Unit operasi","Operating units")];
  typeGroups.innerHTML=parts.filter(p=>p.r.length).map(({id,r,tech})=>{
   const types=relayModelGroups(r,f.assessment);
-  const table=ahiTable(headers,types.map(t=>[safeText(t.brand||I("Belum tercatat","Not recorded")),safeText(t.type||I("Belum tercatat","Not recorded")),fmt(t.count),...t.c.map(n=>fmt(n))]));
-  return '<details class="ahi-tech-types" data-tech="'+id+'" style="--tech-color:'+tech.color+'"'+(opened.has(id)?' open':'')+'><summary>'+safeText(relayTechName(id))+' · '+I("Rincian tipe","Model breakdown")+'<small>'+fmt(types.length)+' '+I("kelompok tipe","model groups")+' · '+fmt(r.length)+' unit</small></summary><div class="ahi-table-wrap">'+table+'</div></details>';
+  const table=ahiTable(headers,types.map(t=>[safeText(t.brand||I("Belum tercatat","Not recorded")),safeText(t.type||I("Belum tercatat","Not recorded")),fmt(t.count)]));
+  return '<details class="ahi-tech-types" data-tech="'+id+'" style="--tech-color:'+tech.color+'"'+(opened.has(id)?' open':'')+'><summary>'+safeText(relayTechName(id))+' · '+I("Rincian tipe","Model breakdown")+'<small>'+fmt(types.length)+' '+I("tipe","models")+'</small></summary><div class="ahi-table-wrap">'+table+'</div></details>';
  }).join("");
- $("ahi-relay-tech-note").textContent=I("Elektronik / Non-Numerik mencakup elektronik, elektrostatik, dan elektromekanis. Persentase dari jenis teridentifikasi. Skala bar sama.","Electronic / Non-Numerical includes electronic, static and electromechanical relays. Shares use identified types. Bars share one scale.")+(unknown?" "+fmt(unknown)+" "+I("relai belum teridentifikasi (lihat rincian).","unidentified relays (see breakdown)."):"");
+ $("ahi-relay-tech-note").textContent=I("Non-Numerik mencakup elektronik, elektrostatik, dan elektromekanis.","Non-Numerical includes electronic, static and electromechanical relays.")+(unknown?" "+fmt(unknown)+" "+I("relai belum teridentifikasi, tidak masuk donut.","unidentified relays excluded from the donut."):"");
 }
 function renderAhiCharts(page,s,rows){
  const f=s.f,cat=asLabel(f.assessment),c=ahiCounts(rows,f.assessment),total=sumAhi(c),scope=f.bay?JSON.parse(f.bay)[3]:f.gi?JSON.parse(f.gi)[2]:f.ultg?"ULTG "+f.ultg:f.upt?"UPT "+f.upt:"UIT JBB";
@@ -1017,11 +1138,14 @@ function renderAhiCharts(page,s,rows){
  const brands=new Map();for(const r of rows){if(r.brand){const a=brands.get(r.brand)||[0,0,0,0,0,0];a[0]++;const v=r.scores[f.assessment];if(v)a[v]++;brands.set(r.brand,a)}}
  const ranked=[...brands].sort((a,b)=>b[1][0]-a[1][0]||a[0].localeCompare(b[0],"id"));
  $("ahi-brand-title").textContent=I("Sebaran Merk ","Brand Distribution: ")+I(...AHI_CONFIG[page].label);
- $("ahi-brand-caption").textContent=I("8 merk terbanyak · seluruh aset operasi sesuai filter","Top 8 brands · all matching operating assets");
- $("ahi-brand-chart").innerHTML=ranked.length?verticalAhi(ranked.slice(0,8).map(([v,a])=>({value:v,label:v,count:a[0],color:"#1185a9"})),axisMax(ranked[0][1][0]),{click:"brand"}):emptyAhi();
+ const brandTotal=ranked.reduce((a,x)=>a+x[1][0],0);
+ $("ahi-brand-caption").textContent=ranked.length>6?I("6 merk terbesar + lainnya","Top 6 brands + others"):I("Jumlah aset operasi menurut merk","Operating assets by brand");
+ $("ahi-brand-total").textContent=fmt(brandTotal)+" "+I("unit","units");
+ $("ahi-brand-chart").innerHTML=inventoryDonut(inventoryBrandTop(ranked),{action:"brand",selected:f.brand,label:I("Sebaran merk","Brand distribution")});
+ $("ahi-brand-note").textContent=rows.length>brandTotal?fmt(rows.length-brandTotal)+" "+I("aset belum memiliki merk, tidak masuk donut.","assets with missing brand excluded from the donut."):"";
  $("ahi-brand-summary").textContent=I("Lihat seluruh merk","View all brands")+" ("+ranked.length+")";
  const link=(action,value,label)=>'<button type="button" class="ahi-linkbtn" data-ahi-action="'+action+'" data-ahi-value="'+safeText(value)+'">'+safeText(label)+'</button>';
- $("ahi-brand-table").innerHTML=ahiTable([I("Merk","Brand"),I("Operasi","Operating"),"AHI 1","AHI 2","AHI 3","AHI 4","AHI 5"],ranked.map(([v,a])=>[link("brand",v,v),...a.map(n=>fmt(n))]));
+ $("ahi-brand-table").innerHTML=ahiTable([I("Merk","Brand"),I("Unit operasi","Operating units"),"%"],ranked.map(([v,a])=>[link("brand",v,v),fmt(a[0]),pctAhi(a[0],brandTotal)]));
  const priorities=new Map();for(const r of rows){const g=r.scores[f.assessment];if(g===4||g===5){const a=priorities.get(r.giKey)||{r,poor:0,critical:0};if(g===4)a.poor++;else a.critical++;priorities.set(r.giKey,a)}}
  const hot=[...priorities.values()].sort((a,b)=>(b.poor+b.critical)-(a.poor+a.critical)||b.critical-a.critical).slice(0,10);
  $("ahi-priority-table").innerHTML=ahiTable([I("Gardu Induk","Substation"),"UPT","ULTG","Poor (4)","Critical (5)","Total"],hot.map(a=>[link("gi",a.r.giKey,a.r.gi),safeText(a.r.upt),safeText(a.r.ultg),fmt(a.poor),fmt(a.critical),fmt(a.poor+a.critical)]));
